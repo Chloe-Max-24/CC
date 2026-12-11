@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调酒小站</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.shelf-mini .m svg,.card .pic svg,.mrow .p svg{pointer-events:none}
+#phone *{scrollbar-width:none;-ms-overflow-style:none}
+#phone *::-webkit-scrollbar{display:none;width:0;height:0}
+.screen .body,#home .lower,.sheetfix .scroll,.drawer .opts,#sheet .pane{overflow-x:hidden}
+html,body{margin:0;height:100%;background:#e7e1d7;font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#4a3f35;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea{font:inherit;color:inherit}
+:root{--ink:#4a4038;--quiet:#8f8174;--faint:#bcae9e;--green:#8aa06b;--green-d:#6c8550;--sage:#eef3e4;--sage-b:#a9bf8c;--paper:#fffaf3;--line:#efe3d3;--cream:#fff4e9;--chip:#f6ece0;--red:#d86b5e}
+
+/* 外层 */
+#toolbar{position:fixed;top:0;left:0;right:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:6px 10px;font-size:12.5px;color:#6b5e51;z-index:10}
+#toolbar .tb{background:#fff;border:1px solid #ddd2c2;border-radius:16px;padding:5px 11px;white-space:nowrap}
+#toolbar .tb.on{background:#5e8454;color:#fff;border-color:#5e8454}
+#toolbar .lbl{color:#9a8c7c}
+#wrap{position:fixed;top:46px;left:0;right:0;bottom:0;display:flex;align-items:flex-start;justify-content:center}
+#phone{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:#f6eddd;box-shadow:0 0 0 10px #2b2622,0 18px 50px rgba(0,0,0,.35);transform-origin:top center;flex:none}
+@media (max-width:520px){#phone{border-radius:0;box-shadow:none}}
+
+/* 状态栏 */
+.status{position:absolute;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:15px;font-weight:600;z-index:6;pointer-events:none}
+.status .r{font-size:12px;letter-spacing:1px}
+
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.topbar{position:absolute;top:44px;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:center;z-index:5}
+.topbar .title{font-size:19px;letter-spacing:1px}
+.topbar .l{position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center}
+.topbar .r{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center;gap:8px}
+.iconbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.iconbtn svg{width:24px;height:24px}
+
+.pill{font-size:13px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.75);color:var(--ink)}
+
+
+/* 场景 */
+.scene{position:absolute;left:0;right:0;top:0;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* 首页 */
+#home .hero{position:relative;height:470px;flex:none}
+#home .hero .drinkwrap{position:absolute;left:50%;bottom:-8px;width:220px;transform:translateX(-50%)}
+#home .hero .drinkwrap svg{width:100%;display:block}
+.tag{position:absolute;left:22px;bottom:30px;background:#fffdf7;padding:12px 16px 12px;border-radius:4px;box-shadow:0 4px 14px rgba(80,60,40,.16);transform:rotate(-3deg);min-width:104px}
+.tag .s{font-size:12px;letter-spacing:3px;color:var(--quiet)}
+.tag .n{font-size:26px;margin-top:4px;letter-spacing:2px}
+.tag .st{font-size:12px;color:var(--red);margin-top:2px}
+.takebtn{position:absolute;right:18px;bottom:52px;background:var(--green);color:#fff;border-radius:28px;padding:13px 20px;font-size:16px;letter-spacing:1px;box-shadow:0 4px 12px rgba(70,100,60,.25)}
+.takebtn[disabled]{background:#c9c0b3;box-shadow:none}
+#home .lower{flex:1;overflow-y:auto;background:var(--paper);overscroll-behavior:none;padding:16px 20px 40px}
+.plan{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:14px 14px;border-radius:4px}
+.plan svg{width:30px;height:30px;flex:none}
+.plan .t1{font-size:15px}.plan .t2{font-size:12.5px;color:var(--quiet);margin-top:4px}
+.plan .go{margin-left:auto;font-size:13px;color:var(--quiet);white-space:nowrap}
+.bench-entry{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 4px;margin-top:16px}
+.bench-entry .ic{width:56px;height:64px;flex:none}
+.bench-entry .k{font-size:12px;letter-spacing:3px;color:var(--quiet)}
+.bench-entry .h{font-size:21px;margin:4px 0}
+.bench-entry .d{font-size:13px;color:var(--quiet)}
+.bench-entry .arr{margin-left:auto;font-size:26px;color:var(--green-d)}
+.shelf-head{display:flex;align-items:baseline;gap:6px;font-size:20px;margin:24px 0 6px}
+.shelf-head span{font-size:20px}
+.shelf-mini{display:flex;justify-content:space-between;gap:6px;background:linear-gradient(#fffdf8 78%,#f1e5d2 78%,#f1e5d2 84%,#fffdf8 84%);padding-top:6px}
+.shelf-mini .m{width:31%;text-align:center;font-size:13px;color:var(--quiet);position:relative}
+.shelf-mini .m svg{width:100%;height:132px}
+.shelf-mini .m .badge{position:absolute;top:6px;left:50%;transform:translateX(-50%)}
+
+/* 饮品架 */
+.screen .body{position:absolute;top:96px;left:0;right:0;bottom:0;overflow-y:auto;padding:4px 16px 40px}
+.tabs{display:flex;background:rgba(255,253,248,.78);border:1px solid var(--line);border-radius:22px;padding:4px;margin:4px 4px 14px;backdrop-filter:blur(8px)}
+.tabs button{flex:1;padding:9px 0;border-radius:18px;font-size:15px;color:var(--quiet)}
+.tabs button.on{background:#dfe9d9;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;position:relative;backdrop-filter:blur(6px);text-align:left}
+.card .pic{height:150px;display:flex;justify-content:center}
+.card .pic svg{height:100%;max-width:100%}
+.card .nm{font-size:20px;margin-top:4px;letter-spacing:1px}
+.card .ing{font-size:12px;color:var(--quiet);margin-top:4px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:8px;background:#f1e3c8;color:#8a6a3a;vertical-align:2px;font-weight:normal;letter-spacing:.5px}
+.badge{display:inline-block;font-size:11.5px;padding:3px 8px;border-radius:10px;background:rgba(74,63,53,.72);color:#fff;white-space:nowrap}
+.card .badge{position:absolute;top:10px;right:10px}
+.card.dim .pic{opacity:.45}
+.mine{font-size:11px;color:var(--green-d);border:1px solid #cfdcc8;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:3px}
+.empty{color:var(--quiet);font-size:14px;text-align:center;padding:60px 0}
+
+/* 详情 / 成品 */
+.showcase{position:relative;flex:none;height:400px}
+.showcase .drinkwrap{position:absolute;left:50%;top:104px;width:210px;transform:translateX(-50%)}
+.showcase .drinkwrap svg{width:100%;display:block}
+.sheetfix{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(80,60,40,.1);display:flex;flex-direction:column}
+.sheetfix .scroll{overflow-y:auto;padding:18px 20px 12px;flex:1}
+.nameline{display:flex;align-items:center;gap:10px}
+.nameline .fixed{font-size:26px;letter-spacing:2px}
+.nameinput{flex:1;font-size:20px;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:6px 2px;outline:none}
+.nameinput:focus{border-color:var(--green)}
+.nameinput.err{border-color:var(--red)}
+.chars{font-size:12px;color:var(--faint)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagc.hot2{background:#f6d9cf;color:#a2432b}
+.sp.hot{background:#f6d9cf;color:#a2432b}
+.polaroid{background:#fffdf8;border-radius:4px;padding:10px 10px 12px;width:170px;margin:14px auto 6px;box-shadow:0 6px 18px rgba(80,60,40,.22);transform:rotate(-2deg)}
+.polaroid .pp{height:140px;background:linear-gradient(#f7eee0,#f1e4cf);border-radius:2px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:6px;overflow:hidden}
+.polaroid .pp svg{height:100%}
+.polaroid .pn{margin-top:10px;font-size:16px;text-align:center}
+.polaroid .pd{margin-top:4px;font-size:11.5px;color:#9a8c7c;text-align:center;line-height:1.5}
+.tagc.sp2{background:#f1e3c8;color:#8a6a3a}
+.tagc{font-size:12.5px;padding:4px 10px;border-radius:12px;background:var(--chip);color:#7b6b5a}
+.tagc.af{background:#e3eedd;color:var(--green-d)}
+.blurb{font-size:14px;color:#6f6253;margin-top:10px;line-height:1.6}
+.src{font-size:12.5px;color:var(--quiet);margin-top:6px}
+.list{margin-top:14px;background:#fff8ec;border:1px solid #efe1c8;border-radius:12px;padding:10px 14px}
+.list .h{font-size:13px;color:#a58a63;letter-spacing:2px;margin-bottom:6px}
+.list .it{display:flex;align-items:center;gap:6px;font-size:14px;padding:3px 0}
+.list .it:before{content:"";width:4px;height:4px;border-radius:2px;background:#c4ad8a}
+.mini-av{display:inline-flex;width:16px;height:16px;border-radius:8px;color:#fff;font-size:9.5px;align-items:center;justify-content:center}
+
+/* 去处 */
+.dest{padding:12px 20px 22px;border-top:1px solid var(--line);background:var(--paper)}
+.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px}
+.seg button{flex:1;padding:10px 0;border-radius:11px;font-size:14.5px;color:var(--quiet)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--green) inset}
+.destx{min-height:96px;padding-top:10px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.whoc{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:18px;border:1.5px solid var(--line);font-size:14px}
+.whoc.on{border-color:var(--green);background:#eef5ea}
+.av{width:26px;height:26px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex:none}
+.msg{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;resize:none;height:44px;outline:none;background:#fff}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px;color:#6f6253}
+.check .bx{width:20px;height:20px;border-radius:6px;border:1.5px solid #cdbfac;display:flex;align-items:center;justify-content:center;flex:none}
+.check.on .bx{background:var(--green);border-color:var(--green)}
+.check.on .bx:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.hint{font-size:12.5px;color:var(--quiet);margin-top:8px}
+.ghostbtn{width:100%;margin-top:8px;border:1px solid #cdbba3;border-radius:24px;padding:11px 0;font-size:14.5px;color:#7a6652;background:rgba(255,255,255,.6)}
+.mainbtn{width:100%;margin-top:12px;background:var(--green);color:#fff;border-radius:24px;padding:14px 0;font-size:16.5px;letter-spacing:2px}
+.mainbtn[disabled]{background:#cfc6b8}
+.ghostbtn{border:1.5px solid var(--line);border-radius:20px;padding:9px 16px;font-size:14px;background:#fff}
+
+/* 调饮台 */
+#bench .stage{position:absolute;left:0;right:0;top:0;height:510px}
+#bench .stage .glasswrap{position:absolute;left:50%;bottom:30px;width:236px;height:306px;transform:translateX(-50%)}
+#bench .stage .glasswrap>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#bench .stage .glasswrap .ghost-layer{position:absolute;inset:0;opacity:.5;pointer-events:none;animation:pulse 1.2s ease-in-out infinite}
+#bench .stage .glasswrap .ghost-layer svg{width:100%;height:100%}
+#bench .stage .glasswrap .xf{position:absolute;inset:0;pointer-events:none}
+#bench .stage .glasswrap .xf svg{width:100%;height:100%}
+#bench .stage .glasswrap .xf-out{animation:xfOut .9s ease forwards}
+#bench .stage .glasswrap .xf-in{animation:xfIn .9s ease both}
+svg.drink .lk-in{animation:xfIn .7s ease both}
+@keyframes xfOut{from{opacity:1}to{opacity:0}}
+@keyframes xfIn{0%{opacity:0;filter:brightness(1.25)}100%{opacity:1;filter:none}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.6}}
+.stage .placeholder{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);font-size:14px;color:var(--quiet);background:rgba(255,253,248,.8);padding:8px 14px;border-radius:14px}
+
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:rgba(120,105,90,.3)}
+.dots i.on{background:var(--green);width:18px}
+.dots i.done{background:var(--green)}
+
+
+.partner{position:absolute;left:16px;top:108px;display:flex;align-items:flex-start;gap:8px;z-index:4;max-width:330px}
+.partner .av{width:44px;height:44px;border-radius:22px;font-size:17px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.bubble{background:#fffdf8;border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:14.5px;box-shadow:0 3px 10px rgba(80,60,40,.12);margin-top:6px;animation:pop .25s ease-out;max-width:250px}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.typing span{display:inline-block;width:5px;height:5px;border-radius:3px;background:#b6a894;margin:0 2px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.letme{font-size:12.5px;padding:6px 10px;border-radius:14px;background:rgba(255,253,248,.85);display:flex;align-items:center;gap:5px}
+.letme .av{width:20px;height:20px;font-size:10px}
+
+
+.drawer{position:absolute;left:0;right:0;bottom:0;height:344px;background:var(--paper);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(60,40,20,.12);display:flex;flex-direction:column}
+.drawer .dh{display:flex;flex-direction:column;gap:3px;padding:14px 20px 6px}
+.drawer .dh .s{font-size:17px}
+.drawer .dh .x{font-size:12.5px;color:var(--quiet)}
+.drawer .opts{flex:1;overflow-y:auto;padding:4px 14px 8px}
+.grp{font-size:12.5px;color:var(--quiet);margin:8px 6px 4px;display:flex;align-items:center;gap:6px}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.op{position:relative;border-radius:14px;padding:6px 2px 6px;text-align:center;font-size:12.5px;border:1.5px solid transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.op .ic{height:52px;display:flex;justify-content:center}
+.op .ic svg{height:100%}
+.icecubes{position:relative;display:block;width:64px;height:100%}
+.icecubes img{position:absolute;max-width:none;max-height:none;object-fit:contain}
+.icecubes.n1 img{height:42px;left:50%;top:5px;margin-left:-21px}
+.icecubes.n2 img{height:34px;top:14px}
+.icecubes.n2 img:nth-child(1){left:4px;top:10px}
+.icecubes.n2 img:nth-child(2){right:4px;top:17px}
+.icecubes.n3 img{height:30px}
+.icecubes.n3 img:nth-child(1){left:6px;top:22px}
+.icecubes.n3 img:nth-child(2){right:6px;top:22px}
+.icecubes.n3 img:nth-child(3){left:50%;margin-left:-15px;top:4px}
+.op.sel{border-color:var(--green);background:#eef5ea}
+.op.lock{opacity:.45}
+.op .cnt{position:absolute;top:2px;right:6px;min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#fff;font-size:11px;line-height:18px;padding:0 5px}
+.op .cnt.p{background:#e7a597}
+.op .lk{position:absolute;top:4px;right:4px;font-size:10px;background:#8e8072;color:#fff;border-radius:8px;padding:1px 5px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 4px}
+.stepper button{width:40px;height:40px;border-radius:20px;border:1.5px solid var(--line);font-size:22px;line-height:1;background:#fff}
+.stepper button[disabled]{opacity:.35}
+.stepper .v{min-width:56px;text-align:center;font-size:20px}
+.note{margin:24px 10px;padding:16px;border-radius:14px;background:var(--chip);color:#7b6b5a;font-size:14px;text-align:center}
+.df{display:flex;align-items:center;gap:8px;padding:10px 16px 22px;border-top:1px solid var(--line)}
+.df .sp{flex:1}
+.df .small{font-size:13.5px;color:var(--quiet);padding:8px 6px}
+.df .nav{border-radius:22px;padding:11px 18px;font-size:15px;border:1.5px solid var(--line);background:#fff}
+.df .nav.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.df .nav[disabled]{opacity:.45}
+
+.nego{position:absolute;inset:0;background:rgba(255,253,248,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px 24px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;animation:up .25s ease-out;z-index:3}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.nego .av{width:56px;height:56px;border-radius:28px;font-size:22px}
+.nego .t{font-size:17px;text-align:center;line-height:1.5}
+.nego .cand{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 16px 6px 8px;font-size:16px}
+.nego .cand .ic{width:46px;height:52px}
+.nego .cand .ic svg{width:100%;height:100%}
+.nego .btns{display:flex;gap:12px;margin-top:4px}
+.nego .btns button{min-width:120px;padding:12px 18px;border-radius:24px;font-size:16px;border:1.5px solid var(--line);background:#fff}
+.nego .btns button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* 弹层 */
+#sheet{position:absolute;inset:0;z-index:30;display:none}
+#sheet.on{display:block}
+#sheet .bg{position:absolute;inset:0;background:rgba(40,30,20,.3)}
+#sheet .pane{position:absolute;left:0;right:0;bottom:0;background:rgba(255,253,248,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:26px 26px 0 0;padding:22px 20px 30px;animation:up .25s ease-out;max-height:84%;overflow-y:auto}
+#sheet h3{margin:0 0 6px;font-weight:500;font-size:19px}
+#sheet .sub{font-size:13.5px;color:var(--quiet);margin-bottom:14px;line-height:1.6}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px;background:#fff}
+.choice .h{font-size:16.5px}.choice .d{font-size:12.5px;color:var(--quiet);margin-top:3px}
+.choice.on{border-color:var(--green);background:#eef5ea}
+.row2{display:flex;gap:10px;margin-top:16px}
+.row2 button{flex:1;padding:13px 0;border-radius:24px;font-size:16px;border:1.5px solid var(--line);background:#fff}
+.row2 button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.row2 button.warn{background:#fff;color:var(--red);border-color:#efc9c2}
+
+#toast{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:40;background:rgba(60,50,42,.88);color:#fff;font-size:14px;padding:9px 16px;border-radius:18px;max-width:330px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;line-height:1.5}
+#toast.on{opacity:1}
+
+/* 动画层 */
+#fx{position:absolute;inset:0;z-index:35;display:none;background:rgba(40,30,22,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#fx.on{display:block}
+#fx .st{position:absolute;inset:0;perspective:700px;perspective-origin:50% 75%}
+#fx .g{position:absolute;left:50%;top:280px;width:240px;height:312px;margin-left:-120px;transform-origin:50% 100%;will-change:transform}
+#fx .g svg{width:100%;height:100%}
+#fx iframe.animf{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#fx .animskip{position:absolute;right:14px;top:54px;border:0;border-radius:14px;padding:5px 12px;background:rgba(255,255,255,.7);color:#4a3f35;font-size:12px}
+#fx .cap{position:absolute;left:0;right:0;top:660px;text-align:center;color:#fff;font-size:20px;letter-spacing:3px;opacity:0;transition:opacity .3s}
+#fx .cap.on{opacity:1}
+#fx .spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:5px;background:#fff6c9;box-shadow:0 0 10px #ffe58a}
+#fx .pav{position:absolute;width:38px;height:38px;border-radius:19px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.museum{display:flex;align-items:center;gap:6px}
+.museum .n{min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 5px}
+.mrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow .p{width:52px;height:64px;flex:none}.mrow .p svg{width:100%;height:100%}
+.mrow .t{font-size:15px}.mrow .d{font-size:12px;color:var(--quiet);margin-top:2px}
+.mrow .sp{flex:1}
+
+/* 聊天卡预览 */
+.chatcard{margin-left:auto;width:220px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(80,60,40,.12)}
+.chatcard .cp{height:170px;background:linear-gradient(#f6ecdc,#efe0c8);display:flex;justify-content:center;padding-top:8px}
+.chatcard .cp svg{height:100%}
+.chatcard .ci{padding:10px 12px}
+.chatcard .cl{font-size:11px;color:var(--green-d)}
+.chatcard .cn{font-size:16px;margin-top:2px}
+.chatcard .cm{font-size:13px;color:#6f6253;margin-top:4px}
+.chatcard .cs{font-size:12px;color:var(--quiet);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.chatcard.sys{margin:0 auto}
+
+.bub{animation:rise 2.4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+
+/* ===== v2：按素材包的样子 ===== */
+#phone{background:var(--cream)}
+#bench .stage{height:480px}
+#bench .helper{position:absolute;top:92px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--quiet);z-index:5}
+
+.prog{position:absolute;top:114px;left:34px;right:34px;display:flex;justify-content:space-between;z-index:5}
+.prog:before{content:"";position:absolute;left:14px;right:14px;top:6px;height:1.5px;background:#d9cbb8}
+.pn{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;width:44px}
+.pn i{width:13px;height:13px;border-radius:7px;background:#fffaf3;border:1.5px solid #c9b9a4;position:relative;z-index:1}
+.pn.done i{background:var(--green);border-color:var(--green)}
+.pn.on i{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(138,160,107,.22)}
+.pn span{font-size:12px;color:var(--quiet);padding:1px 7px;border-radius:9px}
+.pn.on span{background:#dfe8d2;color:var(--ink)}
+
+#bench .partner{top:156px}
+#bench .stage .glasswrap{bottom:22px;width:250px;height:325px}
+#bench .stage .placeholder{bottom:120px}
+.drawer{height:364px;border-radius:26px 26px 0 0;background:var(--paper)}
+.drawer .dh{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 20px 2px}
+.drawer .dh .s{font-size:17px;display:flex;align-items:baseline;gap:8px}
+.drawer .amt{font-size:12.5px;color:var(--quiet)}
+.drawer .reset{font-size:13px;color:var(--quiet);padding:4px 2px}
+.drawer .dhr{display:flex;align-items:center;gap:12px}
+.mixseg{display:flex;background:var(--chip);border-radius:14px;padding:2px}
+.mixseg button{font-size:12.5px;padding:4px 10px;border-radius:12px;color:var(--quiet)}
+.mixseg button.on{background:#dfe8d2;color:var(--ink)}
+.drawer .dx{font-size:12px;color:var(--quiet);padding:2px 20px 4px}
+.drawer .opts{padding:6px 14px 6px}
+.og.c3{grid-template-columns:repeat(3,1fr);gap:10px}
+.og.c4{grid-template-columns:repeat(4,1fr);gap:8px}
+.op{background:#fffdf9;border:1.5px solid var(--line);border-radius:14px;padding:8px 2px 7px;color:var(--ink)}
+.op .ic{height:58px;display:flex;align-items:center;justify-content:center}
+.op .ic.big{height:70px}
+.op .ic img,.op .ic svg{max-height:100%;max-width:86%;object-fit:contain;pointer-events:none}
+.og.c4 .op .ic{height:50px}
+.op .nm{font-size:12.5px;margin-top:3px}
+.op.sel{background:var(--sage);border-color:var(--sage-b)}
+.op .ck{position:absolute;top:-6px;right:-5px;width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:11px;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--paper)}
+.op .ck.p{background:#e7a597}
+.op .ph{position:absolute;top:4px;left:5px;font-size:9.5px;color:#b19c84;border:1px dashed #d8c7b1;border-radius:6px;padding:0 3px;background:#fffaf3}
+.op .lk{top:4px;right:5px}
+.op[data-pour]{padding-bottom:38px}
+.op[data-pour] .mini{position:absolute;left:0;right:0;bottom:7px;margin-top:0}
+.op .mini{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:5px}
+.op .mini button{width:24px;height:24px;border-radius:12px;border:1px solid var(--sage-b);background:#fff;font-size:15px;line-height:1;color:var(--green-d)}
+.op .mini b{font-weight:500;font-size:13px;min-width:12px}
+.segl{font-size:13px;color:var(--ink);margin:14px 6px 8px}
+.seg2{display:flex;background:var(--chip);border-radius:20px;padding:3px;margin:0 4px}
+.seg2 button{flex:1;padding:8px 0;border-radius:17px;font-size:13.5px;color:var(--quiet)}
+.seg2 button.on{background:#dfe8d2;color:var(--ink)}
+.tabs2{margin:2px 4px 12px}
+.df{border-top:0;padding:8px 18px 22px;gap:12px}
+.df .prev{font-size:14px;color:var(--quiet);padding:12px 6px;white-space:nowrap}
+.df .next{flex:1;background:var(--green);color:#fff;border-radius:24px;padding:14px 0;font-size:16.5px;letter-spacing:2px}
+.df .next[disabled]{background:#cfc8b8}
+.note{background:var(--sage);color:#6c7a5c}
+.takebtn,.mainbtn{background:var(--green)}
+.nego{background:rgba(255,250,243,.93)}
+.list{background:#fffaf0;border-color:var(--line)}
+.sum{font-size:13.5px;color:var(--quiet);text-align:center;margin-top:6px}
+.nameline.c{justify-content:center}
+.nameline.c .nameinput{text-align:center;font-size:22px;letter-spacing:2px}
+.nego .cand .ic{display:flex;align-items:center;justify-content:center}
+.nego .cand .ic img{max-width:100%;max-height:100%;object-fit:contain}
+
+.scene .bgimg{position:absolute;left:50%;height:844px;width:auto;transform:translateX(-50%);max-width:none;pointer-events:none;user-select:none}
+.bagw{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bagw img{width:88%;display:block}
+.bagw span{position:absolute;left:50%;bottom:31%;transform:translateX(-50%);font-size:20px;color:#4a4038;letter-spacing:2px;white-space:nowrap}
+</style></head>
+<body><div id="toolbar"></div><div id="wrap"><div id="phone">
+<div class="screen" id="home"></div><div class="screen" id="shelf"></div><div class="screen" id="removed"></div>
+<div class="screen" id="detail"></div><div class="screen" id="bench"></div><div class="screen" id="result"></div><div class="screen" id="shared"></div>
+<div id="fx"></div><div id="sheet"></div><div id="toast"></div>
+</div></div>
+<script>
+const ASSET = {"cups": {"round": {"inner": [[68.8, 48.8], [72.5, 52.5], [76.2, 54.1], [80.0, 55.6], [83.8, 57.2], [87.5, 58.8], [91.2, 60.0], [95.0, 61.6], [98.8, 63.1], [102.5, 64.4], [106.2, 65.6], [110.0, 66.9], [113.8, 68.4], [117.5, 69.4], [121.2, 70.3], [125.0, 71.6], [128.8, 72.8], [132.5, 73.4], [136.2, 74.4], [140.0, 75.3], [143.8, 75.9], [147.5, 76.6], [151.2, 77.2], [155.0, 77.2], [158.8, 77.8], [162.5, 77.8], [166.2, 77.8], [170.0, 77.5], [173.8, 77.2], [177.5, 76.6], [181.2, 75.9], [185.0, 74.7], [188.8, 73.8], [192.5, 72.5], [196.2, 70.6], [200.0, 69.1], [203.8, 66.9], [207.5, 64.4], [211.2, 61.6], [215.0, 58.4], [218.8, 54.1], [222.5, 49.4]], "rim": [72.5, 58.8], "foot": 232.5, "lip": 83.8}, "highball": {"inner": [[33.1, 42.5], [36.9, 43.8], [40.6, 43.8], [44.4, 43.8], [48.1, 43.8], [51.9, 43.4], [55.6, 43.4], [59.4, 43.4], [63.1, 43.4], [66.9, 43.1], [70.6, 43.1], [74.4, 43.1], [78.1, 43.1], [81.9, 43.1], [85.6, 43.1], [89.4, 43.1], [93.1, 43.1], [96.9, 43.1], [100.6, 43.1], [104.4, 43.1], [108.1, 43.1], [111.9, 42.8], [115.6, 43.1], [119.4, 43.1], [123.1, 43.1], [126.9, 43.1], [130.6, 42.8], [134.4, 42.8], [138.1, 42.5], [141.9, 42.5], [145.6, 42.5], [149.4, 42.5], [153.1, 42.5], [156.9, 42.5], [160.6, 42.5], [164.4, 42.5], [168.1, 42.5], [171.9, 42.5], [175.6, 42.5], [179.4, 42.5], [183.1, 42.5], [186.9, 42.5], [190.6, 42.2], [194.4, 41.9], [198.1, 42.2], [201.9, 42.2], [205.6, 42.2], [209.4, 42.2], [213.1, 41.9], [216.9, 41.9], [220.6, 41.9], [224.4, 41.9], [228.1, 41.9], [231.9, 41.9], [235.6, 41.9], [236.2, 41.9]], "rim": [34.4, 48.1], "foot": 251.9, "lip": 44.4}, "rocks": {"inner": [[80.0, 66.6], [83.8, 69.4], [87.5, 69.7], [91.2, 69.4], [95.0, 69.4], [98.8, 69.1], [102.5, 69.1], [106.2, 68.8], [110.0, 68.4], [113.8, 68.4], [117.5, 68.4], [121.2, 68.1], [125.0, 67.8], [128.8, 67.8], [132.5, 67.8], [136.2, 67.5], [140.0, 67.2], [143.8, 67.2], [147.5, 67.2], [151.2, 66.9], [155.0, 66.9], [158.8, 66.6], [162.5, 66.2], [166.2, 66.2], [170.0, 66.2], [173.8, 66.2], [177.5, 65.6], [181.2, 65.6], [185.0, 65.6], [188.8, 65.6], [192.5, 65.3], [196.2, 65.3], [200.0, 65.0], [203.8, 65.0], [207.5, 64.7], [211.2, 64.4], [215.0, 64.4], [216.2, 64.1]], "rim": [82.5, 74.4], "foot": 233.8, "lip": 95.0}, "goblet": {"inner": [[28.8, 43.4], [32.5, 44.7], [36.2, 46.6], [40.0, 47.8], [43.8, 49.1], [47.5, 50.3], [51.2, 51.6], [55.0, 52.8], [58.8, 54.1], [62.5, 54.7], [66.2, 55.3], [70.0, 55.9], [73.8, 56.6], [77.5, 57.2], [81.2, 57.2], [85.0, 56.6], [88.8, 56.6], [92.5, 55.9], [96.2, 55.3], [100.0, 54.1], [103.8, 52.8], [107.5, 50.9], [111.2, 48.4], [115.0, 45.6], [118.8, 42.5], [122.5, 38.4], [126.2, 33.8], [130.0, 26.9], [132.5, 21.2]], "rim": [28.1, 49.7], "foot": 252.5, "lip": 36.9}, "coupe": {"inner": [[43.8, 70.3], [47.5, 74.7], [51.2, 76.6], [55.0, 77.5], [58.8, 77.5], [62.5, 77.8], [66.2, 77.5], [70.0, 76.6], [73.8, 75.6], [77.5, 73.8], [81.2, 71.6], [85.0, 69.1], [88.8, 65.9], [92.5, 61.6], [96.2, 56.9], [100.0, 50.3], [103.8, 41.2], [107.5, 30.3], [108.8, 25.9]], "rim": [48.8, 79.7], "foot": 248.1, "lip": 63.8}, "martini": {"inner": [[37.5, 75.6], [41.2, 79.4], [45.0, 79.1], [48.8, 76.9], [52.5, 73.8], [56.2, 70.9], [60.0, 68.1], [63.8, 64.7], [67.5, 62.2], [71.2, 58.8], [75.0, 55.9], [78.8, 52.8], [82.5, 50.0], [86.2, 46.9], [90.0, 43.8], [93.8, 40.6], [97.5, 37.5], [101.2, 34.4], [105.0, 31.6], [108.8, 28.4], [112.5, 25.0], [116.2, 21.9], [120.0, 18.8], [123.8, 15.6], [127.5, 12.5], [131.2, 9.4], [135.0, 6.2]], "rim": [40.3, 83.8], "foot": 251.2, "lip": 53.8}, "hurricane": {"inner": [[27.5, 46.2], [31.2, 46.9], [35.0, 44.4], [38.8, 42.8], [42.5, 40.6], [46.2, 38.8], [50.0, 37.5], [53.8, 35.6], [57.5, 35.0], [61.2, 33.8], [65.0, 33.1], [68.8, 33.1], [72.5, 32.5], [76.2, 32.5], [80.0, 32.5], [83.8, 33.1], [87.5, 33.8], [91.2, 34.4], [95.0, 35.0], [98.8, 36.2], [102.5, 37.5], [106.2, 38.8], [110.0, 40.0], [113.8, 42.2], [117.5, 43.4], [121.2, 44.7], [125.0, 46.2], [128.8, 47.8], [132.5, 49.1], [136.2, 49.7], [140.0, 50.3], [143.8, 51.2], [147.5, 51.6], [151.2, 51.6], [155.0, 51.2], [158.8, 50.6], [162.5, 49.7], [166.2, 48.8], [170.0, 47.2], [173.8, 45.0], [177.5, 42.5], [181.2, 39.7], [185.0, 35.0], [188.8, 30.3], [191.2, 25.9]], "rim": [28.1, 51.2], "foot": 251.2, "lip": 39.4}, "flower": {"inner": [[42.5, 58.1], [46.2, 60.9], [50.0, 64.4], [53.8, 69.4], [57.5, 70.9], [61.2, 70.3], [65.0, 67.8], [68.8, 65.3], [72.5, 62.5], [76.2, 60.0], [80.0, 58.8], [83.8, 57.5], [87.5, 56.6], [91.2, 55.6], [95.0, 55.0], [98.8, 54.7], [102.5, 54.1], [106.2, 53.1], [110.0, 52.2], [113.8, 50.9], [117.5, 49.1], [121.2, 47.5], [125.0, 45.0], [128.8, 42.2], [132.5, 38.8], [136.2, 34.4], [140.0, 28.8], [143.8, 19.7]], "rim": [43.8, 58.8], "foot": 251.2, "lip": 62.5}, "flute": {"inner": [[22.5, 20.9], [26.2, 21.6], [30.0, 22.2], [33.8, 22.8], [37.5, 22.8], [41.2, 23.4], [45.0, 23.4], [48.8, 24.1], [52.5, 24.1], [56.2, 24.4], [60.0, 24.7], [63.8, 24.7], [67.5, 24.7], [71.2, 25.0], [75.0, 25.0], [78.8, 24.7], [82.5, 24.7], [86.2, 24.7], [90.0, 24.4], [93.8, 24.1], [97.5, 23.4], [101.2, 22.8], [105.0, 22.2], [108.8, 21.6], [112.5, 20.3], [116.2, 19.7], [120.0, 18.4], [123.8, 16.6], [127.5, 15.0], [131.2, 13.4], [135.0, 10.9], [138.8, 8.1]], "rim": [18.8, 25.3], "foot": 255.6, "lip": 24.4}}, "items": {"ice_cube": 0.95, "ice_sphere": 0.975, "ice_crushed": 1.524, "ice_heart": 1.185, "ice_star": 1.067, "ice_flower": 1.096, "ing_gin": 0.485, "ing_rum": 0.54, "ing_whisky": 0.72, "ing_soda": 0.455, "ing_blacktea": 0.71, "ing_coconut": 0.805, "ing_peach": 0.765, "ing_orange": 0.765, "ing_grape": 0.76, "ing_strawberry": 0.765, "ing_lychee": 0.755, "ing_mango": 0.76, "gar_lemon": 0.991, "gar_lime": 1.311, "gar_orange": 0.991, "gar_strawberry": 0.839, "gar_mint": 1.263, "gar_rosemary": 0.613, "gar_cherries": 0.855, "gar_blueberries": 0.946, "gar_pansy": 0.967, "gar_star": 0.504, "gar_straw": 0.679, "gar_ribbon": 1.165, "cupicon_round": 0.96, "cupicon_highball": 0.435, "cupicon_rocks": 0.915, "cupicon_goblet": 0.535, "cupicon_coupe": 0.775, "cupicon_martini": 0.755, "cupicon_hurricane": 0.49, "cupicon_flower": 0.67, "cupicon_flute": 0.315, "ing_jasmine": 0.83, "ing_coffee": 0.71, "ing_vodka": 0.385, "ing_tequila": 0.685, "ing_lemon": 0.725, "ing_lime": 0.72, "ing_pineapple": 0.73, "ing_curacao": 0.47, "ing_grenadine": 0.425, "ing_milk": 0.575, "ing_caramel": 0.865, "ing_cocoa": 0.86, "ing_honey": 0.885, "gar_umbrella": 0.916, "gar_cream": 1.379, "gar_salt_rim": 2.238, "gar_sugar_rim": 2.254, "coaster": 1.593, "bag": 0.778, "drip_caramel": 1.756, "drip_cocoa": 1.722}};
+
+// ===== 数据 =====
+const GLASSES = {
+  round:     { name: '圆肚杯',   cap: 6, ice: 'all',  sphere: true,  img: 'round' },
+  highball:  { name: '高球杯',   cap: 8, ice: 'all',  sphere: false, img: 'highball' },
+  rocks:     { name: '古典杯',   cap: 4, ice: 'all',  sphere: true,  img: 'rocks' },
+  goblet:    { name: '高脚杯',   cap: 5, ice: 'all',  sphere: false, img: 'goblet' },
+  coupe:     { name: '浅碟杯',   cap: 4, ice: 'none', sphere: false, img: 'coupe' },
+  martini:   { name: '马天尼杯', cap: 3, ice: 'none', sphere: false, img: 'martini' },
+  hurricane: { name: '飓风杯',   cap: 8, ice: 'all',  sphere: false, img: 'hurricane' },
+  flower:    { name: '花口杯',   cap: 4, ice: 'all',  sphere: false, img: 'flower' },
+  mulled:    { name: '热红酒杯', cap: 5, ice: 'none', sphere: false, img: 'mulled' },
+  beer:      { name: '啤酒杯',   cap: 5, ice: 'none', sphere: false, img: 'beer' },
+  flute:     { name: '香槟杯',   cap: 4, ice: 'none', sphere: false, img: 'flute' },
+  teacup:    { name: '玻璃茶杯',   cap: 6, ice: 'none', sphere: false, img: 'teacup' },
+  cocoacup:  { name: '陶瓷杯',     cap: 6, ice: 'none', sphere: false, img: 'cocoacup' },
+  ribbed:    { name: '竖纹玻璃杯', cap: 6, ice: 'none', sphere: false, img: 'ribbed' },
+  mug:       { name: '玻璃马克杯', cap: 6, ice: 'none', sphere: false, img: 'mug' },
+};
+const FLOOR = { rocks: 197, highball: 228, round: 215 }; // 杯底厚玻璃的上沿，冰和液体不往下画
+Object.assign(ASSET.cups.rocks, { foot: 230.4 }); Object.assign(ASSET.cups.round, { foot: 231 }); Object.assign(ASSET.cups.coupe, { foot: 251 });   // 新杯子素材的杯底位置
+ASSET.cups.mulled = ASSET.cups.rocks;
+ASSET.cups.teacup = ASSET.cups.round; ASSET.cups.cocoacup = ASSET.cups.round; ASSET.cups.ribbed = ASSET.cups.rocks; ASSET.cups.mug = ASSET.cups.highball;   // 热饮的杯子同样只用来显示成品图
+ASSET.cups.beer = ASSET.cups.highball;   // 啤酒杯只用来在菜单上显示成品图，借高球杯的轮廓占位
+for (const k in GLASSES) { const g = GLASSES[k]; if (g.img) { const a = ASSET.cups[g.img]; g.kind = 'img'; g.inner = FLOOR[k] ? a.inner.filter(p => p[0] < FLOOR[k]).concat([[FLOOR[k], a.inner.find(p => p[0] >= FLOOR[k])[1]]]) : a.inner; g.outer = [[a.rim[0], a.rim[1]], [a.foot, a.rim[1]]]; g.lip = a.lip; } }
+// 只保留 4 种杯子；冰由杯子决定（画在饮品层里），不再单独选
+const GLASS_ORDER = ['highball', 'rocks', 'round', 'coupe'];
+const ICE_BY_GLASS = { highball: { shape: 'cube', amount: 2 }, rocks: { shape: 'cube', amount: 1 }, round: { shape: 'sphere', amount: 1 } };
+const iceFor = k => ({ ...(ICE_BY_GLASS[k] || { shape: 'none', amount: 0 }) });
+
+const ICE = {
+  none:    { name: '不加冰' },
+  cube:    { name: '方冰',   max: 3, img: 'ice_cube',   chill: n => n },
+  sphere:  { name: '球冰',   max: 1, img: 'ice_sphere', chill: () => 2 },
+  star:    { name: '星星冰', max: 3, img: 'ice_star',   chill: n => n },
+};
+const ICE_ORDER = ['none', 'cube', 'sphere', 'star'];
+const ICE_LEVELS = ['少冰', '正常', '多冰'];
+
+// group: free 无酒精 / alc 酒类(17:00 后)；img 有素材，ph 占位
+const BASES = {
+  soda:     { name: '气泡水',   group: 'free', col: '#e6f3f7', w: .2, clear: 1, t: [0, 0, 0, 0], fizz: 1, img: 'ing_soda' },
+  blacktea: { name: '红茶',     group: 'free', col: '#c47530', w: 1, t: [0, 0, 2, 0], tea: 1, img: 'ing_blacktea' },
+  coconut:  { name: '椰乳',     group: 'free', col: '#f7f1e4', w: 1.2, t: [3, 0, 0, 0], milk: 1, img: 'ing_coconut' },
+  jasmine:  { name: '茉莉绿茶', group: 'free', col: '#d9d48a', w: .8, t: [0, 0, 2, 0], tea: 1, img: 'ing_jasmine' },
+  coffee:   { name: '咖啡',     group: 'free', col: '#8e4a22', w: 1.3, t: [0, 0, 6, 0], img: 'ing_coffee' },
+  gin:      { name: '金酒',     group: 'alc', col: '#eef6f1', w: .2, clear: 1, t: [0, 0, 3, 10], img: 'ing_gin' },
+  rum:      { name: '朗姆',     group: 'alc', col: '#f3efe4', w: .2, clear: 1, t: [3, 0, 0, 10], img: 'ing_rum' },
+  whisky:   { name: '威士忌',   group: 'alc', col: '#c4823a', w: 1, t: [0, 0, 4, 10], img: 'ing_whisky' },
+  vodka:    { name: '伏特加',   group: 'alc', col: '#eef3f6', w: .2, clear: 1, t: [0, 0, 0, 10], img: 'ing_vodka' },
+  // 菜单特供（不在 BASE_ORDER 里，调饮台选不到）
+  champagne: { name: '香槟',   group: 'alc', col: '#f3e3a0', w: .6, t: [1, 1, 0, 5], fizz: 1 },
+  mulledwine: { name: '苹果热红酒', group: 'alc', col: '#7a1f33', w: .9, t: [5, 2, 1, 4] },
+  hibiscus: { name: '洛神花茶', group: 'free', col: '#a1213a', w: 1, t: [1, 5, 1, 0], tea: 1 },   // 菜单特供
+  beer:     { name: '啤酒',     group: 'alc', col: '#e9b83a', w: .8, t: [0, 0, 3, 3] },
+  tequila:  { name: '龙舌兰',   group: 'alc', col: '#f4efda', w: .2, clear: 1, t: [0, 3, 0, 10], img: 'ing_tequila' },
+};
+const BASE_ORDER = ['soda', 'blacktea', 'coconut', 'jasmine', 'coffee', 'gin', 'rum', 'whisky', 'vodka', 'tequila'];
+
+const MIXERS = {
+  orange:     { name: '橙汁',     col: '#f6b04e', w: 1, t: [6, 3, 0, 0], img: 'ing_orange' },
+  grape:      { name: '葡萄汁',   col: '#a986cc', w: 1.1, t: [6, 2, 0, 0], img: 'ing_grape' },
+  strawberry: { name: '草莓汁',   col: '#ec7f8d', w: 1.1, t: [6, 2, 0, 0], img: 'ing_strawberry' },
+  lychee:     { name: '荔枝汁',   col: '#f8ddd2', w: .6, t: [7, 0, 0, 0], img: 'ing_lychee' },
+  mango:      { name: '芒果汁',   col: '#f6bb45', w: 1, t: [8, 1, 0, 0], img: 'ing_mango' },
+  lemon:      { name: '柠檬汁',   col: '#f4e07a', w: .8, t: [0, 10, 0, 0], img: 'ing_lemon' },
+  lime:       { name: '青柠汁',   col: '#c2df7a', w: .8, t: [0, 8, 0, 0], img: 'ing_lime' },
+  pineapple:  { name: '菠萝汁',   col: '#f7d24a', w: 1, t: [7, 1, 0, 0], img: 'ing_pineapple' },
+  curacao:    { name: '蓝柑糖浆', col: '#3c8ef0', w: 1.2, t: [7, 0, 0, 0], layer: 1, img: 'ing_curacao' },
+  grenadine:  { name: '石榴糖浆', col: '#c4142f', w: 1.2, t: [10, 0, 0, 0], layer: 1, img: 'ing_grenadine' },
+  milk:       { name: '牛奶',     col: '#fbf6ec', w: 1.2, t: [2, 0, 0, 0], milk: 1, img: 'ing_milk' },
+  pear:       { name: '雪梨汁',   col: '#f2e3a0', w: .9, t: [6, 1, 0, 0] },   // 菜单特供（调饮台选不到）
+  osmanthus:  { name: '桂花糖浆', col: '#e8b84a', w: .9, t: [9, 0, 0, 0] },
+  cocoaliq:   { name: '浓可可液', col: '#5a2f22', w: 1.3, t: [5, 0, 6, 0] },
+  honeysyrup: { name: '蜂蜜糖浆', col: '#e9b437', w: .8, t: [9, 0, 0, 0] },
+  hotwater:   { name: '热水',     col: '#f3efe6', w: .2, t: [0, 0, 0, 0] },
+  applejuice: { name: '青苹果汁', col: '#c9dc7a', w: 1, t: [6, 4, 0, 0] },
+  cranjuice:  { name: '蔓越莓汁', col: '#b5243e', w: 1.1, t: [3, 8, 1, 0] },
+  honey:      { name: '蜂蜜',     col: '#e9b437', w: .6, t: [9, 0, 0, 0], img: 'ing_honey' },
+};
+const MIXER_ORDER = ['milk', 'orange', 'grape', 'strawberry', 'lychee', 'lemon', 'lime', 'pineapple', 'curacao', 'grenadine'];   // 芒果汁下架了（和菠萝、柠檬一个颜色）；蜂蜜下架了（看不出颜色）；牛奶挪到了基底
+
+// place: rim 杯沿 / pick 插在杯里 / float 浮在液面 / across 横搭杯口 / body 系在杯身 / top 液面顶层 / edge 杯口一圈
+// w 显示宽度（逻辑单位），ax/ay 锚点在图上的位置（0–1）
+const GARNISH = {
+  lemon:       { name: '柠檬片', place: 'rim',   img: 'gar_lemon', w: 64, ax: .5, ay: .5 },
+  lime:        { name: '青柠角', place: 'rim',   img: 'gar_lime', w: 62, ax: .5, ay: .6 },
+  orange:      { name: '橙片',   place: 'rim',   img: 'gar_orange', w: 64, ax: .5, ay: .5 },
+  strawberry:  { name: '草莓',   place: 'rim',   img: 'gar_strawberry', w: 44, ax: .5, ay: .65 },
+  mint:        { name: '薄荷叶', place: 'float', img: 'gar_mint', w: 60, ax: .5, ay: .75, chill: 1 },
+  rosemary:    { name: '迷迭香', place: 'pick',  img: 'gar_rosemary', w: 40, ax: .5, ay: .98 },
+  cherries:    { name: '樱桃',   place: 'float', img: 'gar_cherries', w: 52, ax: .5, ay: .8 },
+  blueberries: { name: '蓝莓签', place: 'across', img: 'gar_blueberries', w: 70, ax: .5, ay: .55 },
+  pansy:       { name: '三色堇', place: 'float', img: 'gar_pansy', w: 52, ax: .5, ay: .6 },
+  star:        { name: '星星签', place: 'pick',  img: 'gar_star', w: 38, ax: .5, ay: .98 },
+  straw:       { name: '吸管',   place: 'pick',  img: 'gar_straw', w: 46, ax: .1, ay: .97 },
+  ribbon:      { name: '丝带',   place: 'body',  img: 'gar_ribbon', w: 50, ax: .5, ay: .4 },
+  umbrella:    { name: '小雨伞', place: 'pick',  img: 'gar_umbrella', w: 84, ax: .25, ay: .98 },
+  cream:       { name: '奶油顶', place: 'top', sweet: 1, fixed: 1, img: 'gar_cream' },
+  salt_rim:    { name: '盐边',   place: 'edge', fixed: 1, img: 'gar_salt_rim' },
+  sugar_rim:   { name: '糖边',   place: 'edge', sweet: 1, fixed: 1, img: 'gar_sugar_rim' },
+};
+const GARNISH_ORDER = ['lemon', 'lime', 'orange', 'strawberry', 'mint', 'rosemary', 'cherries', 'blueberries', 'pansy', 'star', 'ribbon', 'umbrella', 'cream', 'salt_rim', 'sugar_rim'];
+
+function ingName(id) { return (BASES[id] || MIXERS[id] || {}).name || id; }
+
+// ===== 预设饮单（16 杯）=====
+function P(...a) { return a.map(x => { const [id, parts] = x.split(':'); return { id, parts: +parts || 1 }; }); }
+const MENU = [
+  { id: 'wuhou',     name: '午后', group: 'free', proto: '冰奶茶',
+    recipe: { glass: 'rocks', ice: { shape: 'cube', amount: 1 }, pours: P('blacktea:2', 'milk:2'), garnish: [] },
+    blurb: '红茶和牛奶一半一半，最平常也最耐喝。' },
+  { id: 'yunduo',    name: '云朵', group: 'free', proto: '维也纳冰咖啡',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('coffee:3', 'milk:5'), garnish: [{ id: 'cream' }] },
+    blurb: '牛奶在下、咖啡在上，顶一朵蓬蓬的奶油。' },
+  { id: 'shengye',   name: '生椰', group: 'free', proto: '生椰拿铁',
+    recipe: { glass: 'round', ice: { shape: 'sphere', amount: 1 }, pours: P('coconut:3', 'coffee:2', 'milk:1'), garnish: [] },
+    blurb: '椰乳沉在杯底，咖啡慢慢落下来。' },
+  { id: 'ningmeng',  name: '柠檬', group: 'free', proto: '阿诺·帕尔默',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('blacktea:2', 'soda:3', 'lemon:3'), garnish: [{ id: 'lemon' }] },
+    blurb: '冰红茶加柠檬汽水，夏天的标准答案。' },
+  { id: 'yinghua',   name: '樱花', group: 'free', proto: '荔枝茉莉气泡',
+    recipe: { glass: 'round', ice: { shape: 'sphere', amount: 1 }, pours: P('jasmine:2', 'lychee:2', 'strawberry:1', 'soda:1'), garnish: [{ id: 'pansy' }] },
+    blurb: '茉莉打底，荔枝和一点草莓，粉得很轻。' },
+  { id: 'wanxia',    name: '晚霞', group: 'free', proto: '秀兰·邓波儿',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('soda:3', 'orange:2', 'strawberry:2', 'grenadine:1'), garnish: [{ id: 'cherries' }] },
+    blurb: '杯底一抹红，橙色和粉色慢慢烧上来，像傍晚的天。' },
+  { id: 'senlin',    name: '森林', group: 'free', proto: '青柠茉莉气泡',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('jasmine:2', 'soda:3', 'lime:3'), garnish: [{ id: 'mint' }] },
+    blurb: '茉莉的清香里一点青柠，喝一口像走进树荫。' },
+  { id: 'landiao',   name: '蓝调', group: 'free', proto: '蓝柠檬气泡水',
+    recipe: { glass: 'round', ice: { shape: 'sphere', amount: 1 }, pours: P('soda:2', 'lemon:1', 'curacao:3'), garnish: [{ id: 'lemon' }] },
+    blurb: '大半杯都是蓝的，像夏天的海。' },
+  { id: 'luori',     name: '落日', group: 'alc', proto: '龙舌兰日出',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('tequila:2', 'orange:5', 'grenadine:1'), garnish: [{ id: 'orange' }, { id: 'cherries' }] },
+    blurb: '橙色从下往上亮起来，老牌的午后酒。' },
+  { id: 'bohe',      name: '薄荷', group: 'alc', proto: '莫吉托',
+    recipe: { glass: 'round', ice: { shape: 'sphere', amount: 1 }, pours: P('rum:2', 'soda:2', 'lime:2'), garnish: [{ id: 'mint' }] },
+    blurb: '朗姆底、薄荷和青柠，清爽到忘了是酒。' },
+  { id: 'meigui',    name: '玫瑰', group: 'alc', proto: '草莓大都会',
+    recipe: { glass: 'coupe', ice: { shape: 'none', amount: 0 }, pours: P('vodka:1', 'lychee:1', 'strawberry:2'), garnish: [{ id: 'ribbon' }] },
+    blurb: '浅粉到深红，杆上系一条丝带，像送出去的一朵玫瑰。' },
+  { id: 'xiaye',     name: '夏夜', group: 'alc', proto: '玛格丽特',
+    recipe: { glass: 'coupe', ice: { shape: 'none', amount: 0 }, pours: P('tequila:2', 'lime:1', 'orange:1'), garnish: [{ id: 'salt_rim' }] },
+    blurb: '杯口一圈盐，配青柠的酸。' },
+  { id: 'haian',     name: '海岸', group: 'alc', proto: '蓝色夏威夷',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('rum:2', 'pineapple:4', 'lemon:1', 'curacao:1'), garnish: [{ id: 'umbrella' }, { id: 'cherries' }] },
+    blurb: '小雨伞和满杯的菠萝，一杯就是度假。' },
+  { id: 'gouhuo',    name: '篝火', group: 'alc', proto: '威士忌酸酒',
+    recipe: { glass: 'rocks', ice: { shape: 'cube', amount: 1 }, pours: P('whisky:2', 'lemon:1', 'orange:1'), garnish: [{ id: 'cherries' }] },
+    blurb: '琥珀色的暖意，酸里带一点橙子的甜。' },
+  { id: 'xingguang', name: '星光', group: 'alc', proto: '法兰西 75',
+    recipe: { glass: 'coupe', ice: { shape: 'none', amount: 0 }, pours: P('gin:1', 'lemon:1', 'soda:2'), garnish: [{ id: 'star' }] },
+    blurb: '细长的气泡一串一串往上跑。' },
+  { id: 'xixue',     name: '细雪', group: 'alc', proto: '香槟', special: 1,
+    recipe: { glass: 'flute', ice: { shape: 'none', amount: 0 }, pours: P('champagne:3'), garnish: [] },
+    blurb: '金色的细泡一直往上走。' },
+  { id: 'maibo',     name: '麦浪', group: 'alc', proto: '啤酒', special: 1,
+    recipe: { glass: 'beer', ice: { shape: 'none', amount: 0 }, pours: P('beer:3'), garnish: [] },
+    blurb: '冰凉的一大杯，泡沫厚厚的。' },
+  { id: 'shengdan',  name: '圣诞', group: 'alc', proto: '苹果热红酒', special: 1, hot: 1,
+    recipe: { glass: 'mulled', ice: { shape: 'none', amount: 0 }, pours: P('mulledwine:3'), garnish: [] },
+    blurb: '圣诞夜窗外落着雪，捧一杯冒着热气的红酒，等想见的人推门进来。' },
+  { id: 'muwu',      name: '木屋', group: 'alc', proto: '爱尔兰咖啡',
+    recipe: { glass: 'rocks', ice: { shape: 'cube', amount: 1 }, pours: P('whisky:1', 'coffee:3'), garnish: [{ id: 'cream' }] },
+    blurb: '咖啡里的一点点威士忌，适合冷天。' },
+  { id: 'qingzhi',   name: '青枝', group: 'free', proto: '青苹果气泡茶',
+    recipe: { glass: 'highball', ice: { shape: 'cube', amount: 2 }, pours: P('jasmine:2', 'applejuice:3', 'soda:3'), garnish: [] },
+    blurb: '浅茶绿晕成透亮的青苹果色，杯沿挂着一片青苹果。先尝到果酸，后面是淡淡的茉莉香。' },
+  { id: 'guihua',    name: '金秋', group: 'free', proto: '桂花雪梨茶', hot: 1,
+    recipe: { glass: 'teacup', ice: { shape: 'none', amount: 0 }, pours: P('pear:2', 'jasmine:3', 'osmanthus:1'), garnish: [] },
+    blurb: '浅蜜金的茶汤里泡着两片薄梨，液面浮着几粒桂花。' },
+  { id: 'chengpi',   name: '暖冬', group: 'free', proto: '热可可', hot: 1,
+    recipe: { glass: 'cocoacup', ice: { shape: 'none', amount: 0 }, pours: P('milk:4', 'cocoaliq:2'), garnish: [] },
+    blurb: '白陶杯里盛着深棕的可可，顶上一小朵奶油，再卷一道橙皮。' },
+  { id: 'luoshen',   name: '绯红', group: 'free', proto: '洛神花茶', hot: 1,
+    recipe: { glass: 'ribbed', ice: { shape: 'none', amount: 0 }, pours: P('hibiscus:4', 'cranjuice:1', 'honeysyrup:1'), garnish: [] },
+    blurb: '红亮的茶汤上浮着三颗蔓越莓和一朵洛神花，酸酸甜甜。' },
+  { id: 'fengmi',    name: '琥珀', group: 'alc', proto: 'Hot Toddy', hot: 1,
+    recipe: { glass: 'mug', ice: { shape: 'none', amount: 0 }, pours: P('whisky:1', 'hotwater:3', 'lemon:1', 'honeysyrup:1'), garnish: [] },
+    blurb: '透亮的琥珀色，半片柠檬和一根斜放的肉桂棒，喝下去先暖到胃里。' },
+];
+
+const PARTNERS = [
+  { id: 'oc', name: 'OC', color: '#e7a597' },
+  { id: 'xia', name: '阿夏', color: '#94b3d8' },
+];
+
+// 梦角台词（App 里由字卡生成，这里用固定句子代替）
+const LINES = {
+  greetDay: ['今天想喝点什么？', '这家店白天好亮堂'],
+  greetNight: ['这家店的灯好暖啊', '晚上可以喝一点点了'],
+  ask: ['这个让我来选好吗？', '这一步让我来挑？'],
+  sajiao: ['就让我选一次嘛～', '拜托拜托，就一次'],
+  agree: ['好吧，你来～', '那你慢慢挑'],
+  yieldAll: ['好啦好啦，听你的'],
+  show: ['我挑了这个！', '这个怎么样？'],
+  swap: ['那……换这个？', '这个呢？'],
+  insist: ['我就要这个嘛！', '真的很配的！'],
+  handover: ['好吧，那你来挑～'],
+  letMe: ['交给我！', '我来我来'],
+  first: ['我先来！这个杯子好看～'],
+  accepted: ['嘿嘿', '我眼光不错吧'],
+  done: ['调好啦？让我看看～'],
+  pack: ['带回去放好～'],
+  cheers: ['干杯！敬今天'],
+  bye: ['下次还来这家'],
+};
+
+// ===== 工具 =====
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgb2hex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function mixRgb(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
+function rgb2hsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let UID = 0;
+
+// ===== 杯型几何 =====
+const GEO = {};
+for (const k in GLASSES) {
+  const g = GLASSES[k], inn = g.inner;
+  const top = inn[0][0], bottom = inn[inn.length - 1][0];
+  const half = y => { if (y <= inn[0][0]) return inn[0][1]; for (let i = 0; i < inn.length - 1; i++) { const [y0, h0] = inn[i], [y1, h1] = inn[i + 1]; if (y <= y1) return h0 + (h1 - h0) * (y - y0) / (y1 - y0); } return inn[inn.length - 1][1]; };
+  // 体积（按圆台近似）从杯底往上累加
+  const cum = []; let v = 0; for (let y = bottom; y >= top; y--) { const h = half(y); v += h * h; cum.push([y, v]); }
+  const total = v;
+  const levelY = f => { const target = Math.max(0, Math.min(1, f)) * total; for (const [y, c] of cum) if (c >= target) return y; return top; };
+  GEO[k] = { top, bottom, half, levelY, total };
+}
+function profPath(prof, cx = 100) {
+  const L = prof.map(([y, h]) => `${(cx - h).toFixed(1)} ${y}`), R = prof.slice().reverse().map(([y, h]) => `${(cx + h).toFixed(1)} ${y}`);
+  return 'M' + L.join(' L') + ' L' + R.join(' L') + ' Z';
+}
+
+// ===== 配方计算 =====
+function totals(r) {
+  let base = 0, mix = 0; const kinds = new Set();
+  for (const p of r.pours) { if (BASES[p.id]) { base += p.parts; kinds.add(p.id); } else mix += p.parts; }
+  return { base, mix, all: base + mix, baseKinds: kinds };
+}
+function iceChill(r) { const sh = r.ice && r.ice.shape; if (!sh || sh === 'none') return 0; return ICE[sh].chill(r.ice.amount); }
+function analyze(r) {
+  const T = totals(r); const n = T.all || 1;
+  const t = [0, 0, 0, 0];
+  for (const p of r.pours) { const d = BASES[p.id] || MIXERS[p.id]; d.t.forEach((v, i) => t[i] += v * p.parts); }
+  for (let i = 0; i < 4; i++) t[i] = T.all ? t[i] / n : 0;
+  const gids = r.garnish.map(g => g.id);
+  if (gids.includes('sugar_rim')) t[0] += 1;
+  if (gids.includes('cream')) t[0] += 1;
+  let chill = iceChill(r) + (gids.includes('mint') ? 1 : 0) + (r.pours.some(p => p.id === 'soda') ? 1 : 0);
+  chill = Math.min(5, chill);
+  t[3] = t[3] * (1 - .05 * chill);
+  const taste = { sweet: Math.min(10, Math.round(t[0])), sour: Math.round(t[1]), bitter: Math.round(t[2]), strong: Math.round(t[3]), chill };
+  const num = [];
+  if (taste.sweet >= 5) num.push(['偏甜', taste.sweet]);
+  if (taste.sour >= 5) num.push(['酸爽', taste.sour]);
+  if (taste.bitter >= 3) num.push(['微苦', taste.bitter]);
+  if (taste.strong >= 6) num.push(['很烈', taste.strong]);
+  if (taste.chill >= 3) num.push(['冰爽', taste.chill * 2]);
+  num.sort((a, b) => b[1] - a[1]);
+  const tags = num.map(x => x[0]);
+  const milk = r.pours.filter(p => (BASES[p.id] || MIXERS[p.id]).milk).reduce((s, p) => s + p.parts, 0);
+  if ((T.all && milk / T.all >= 1 / 3) || gids.includes('cream')) tags.push('奶香');
+  if (r.pours.some(p => BASES[p.id] && BASES[p.id].tea)) tags.push('茶香');
+  if (gids.includes('salt_rim')) tags.push('咸口');
+  const shown = tags.slice(0, 2); if (!shown.length && T.all) shown.push('均衡');
+  const alcoholFree = !r.pours.some(p => BASES[p.id] && BASES[p.id].group === 'alc');
+  return { taste, tags: shown, alcoholFree, ...liquidLook(r) };
+}
+function liquidLook(r) {
+  let acc = [0, 0, 0], wsum = 0, allClear = true, milk = 0, total = 0;
+  let layer = null, fizz = false;
+  for (const p of r.pours) {
+    const d = BASES[p.id] || MIXERS[p.id]; total += p.parts;
+    if (d.fizz) fizz = true;
+    if (d.layer && r.mix !== 'mix') { if (!layer || p.parts > layer.parts) layer = { col: d.col, parts: p.parts }; continue; }
+    if (!d.clear) allClear = false;
+    if (d.milk) milk += p.parts;
+    const w = d.w * p.parts; const c = hex2rgb(d.col); acc = acc.map((v, i) => v + c[i] * w); wsum += w;
+  }
+  let col, alpha;
+  if (wsum === 0 && layer) { col = mixRgb(hex2rgb(layer.col), [255, 255, 255], .25); alpha = .8; allClear = false; }
+  else if (wsum === 0) { col = [230, 240, 245]; alpha = .35; }
+  else { col = acc.map(v => v / wsum); alpha = allClear ? .38 : (total && milk / total >= 1 / 3 ? .96 : .82); if (allClear) col = mixRgb(col, [214, 234, 244], .5); }
+  // 主色系
+  let fam;
+  const [h, s, l] = rgb2hsl(col);
+  if (allClear && !layer) fam = '透明';
+  else if (total && milk / total >= .4 && l > .7) fam = '奶白';
+  else if (s < .18 && l > .8) fam = '透明';
+  else if (h >= 15 && h < 45 && l < .42) fam = '棕';
+  else if (h >= 25 && h < 45 && l < .62 && r.pours.some(p => p.id === 'whisky')) fam = '琥珀';
+  else if (h >= 330 || h < 12) fam = l > .62 ? '粉' : '红';
+  else if (h < 22) fam = l > .7 ? '粉' : '橙';
+  else if (h < 42) fam = '橙';
+  else if (h < 68) fam = '黄';
+  else if (h < 170) fam = '绿';
+  else if (h < 250) fam = '蓝';
+  else fam = '紫';
+  if (layer && fam === '透明') fam = layer.col === MIXERS.curacao.col ? '蓝' : '红';
+  return { col: rgb2hex(col), alpha, family: fam, layer, fizz, bands: liquidBands(r) };
+}
+
+// 分层（对照 16 杯效果图）：
+// 糖浆沉底 → 奶/椰乳 → 基底（几种基底默认摇匀成一层）→ 果汁按倒入顺序往上叠（默认分层）
+// 只有透明基底（气泡水、透明的酒）时，不在杯底占一层，而是让最上面变浅变透
+// 蜂蜜不单独成层、融进旁边那层；奶和上一层之间画成晕开的奶纹
+function densityClass(id, order) {
+  const b = BASES[id], m = MIXERS[id];
+  if (m && m.layer) return 0;
+  if ((m && m.milk) || (b && b.milk)) return 5;
+  if (b) return 10;
+  return 20 + order;
+}
+function liquidBands(r) {
+  const cls = {};
+  let all = [0, 0, 0], aw = 0, total = 0;
+  const pours = r.pours.filter(p => p.id !== 'honey'), honey = r.pours.find(p => p.id === 'honey');
+  pours.forEach((p, order) => {
+    const d = BASES[p.id] || MIXERS[p.id]; const k = densityClass(p.id, order);
+    const c = cls[k] || (cls[k] = { acc: [0, 0, 0], w: 0, parts: 0, clear: 0, milk: 0 });
+    const w = (d.clear ? .25 : d.w) * p.parts, rgb = hex2rgb(d.col);
+    c.acc = c.acc.map((v, i) => v + rgb[i] * w); c.w += w; c.parts += p.parts;
+    if (d.clear) c.clear += p.parts; if (d.milk) c.milk += p.parts;
+  });
+  let keys = Object.keys(cls).map(Number).sort((a, b) => a - b);
+  if (honey) {
+    const d = MIXERS.honey, rgb = hex2rgb(d.col), w = d.w * honey.parts;
+    const k = keys.find(k => k > 0 && cls[k].clear !== cls[k].parts) ?? keys[0];
+    if (k == null) { cls[20] = { acc: rgb.map(v => v * w), w, parts: honey.parts, clear: 0, milk: 0 }; keys.push(20); }
+    else { const c = cls[k]; c.acc = c.acc.map((v, i) => v + rgb[i] * w); c.w += w; c.parts += honey.parts; }
+  }
+  // 纯透明的基底：挪到最上面，当作变浅的一层
+  if (cls[10] && cls[10].clear === cls[10].parts && keys.length > 1) { cls[99] = cls[10]; delete cls[10]; keys = keys.filter(k => k !== 10).concat(99); }
+  for (const k of keys) { const c = cls[k]; total += c.parts; const clear = c.clear === c.parts; const wt = clear ? .25 * c.parts : c.w; all = all.map((v, i) => v + c.acc[i] / c.w * wt); aw += wt; }
+  if (!total) return [];
+  const mixAll = all.map(v => v / aw);
+  if (r.mix === 'mix') {
+    let clear = 0, milk = 0; for (const k of keys) { clear += cls[k].clear; milk += cls[k].milk; }
+    const allClear = clear === total, milky = milk * 3 >= total;
+    return [{ col: rgb2hex(allClear ? mixAll : mixRgb(mixAll, [255, 255, 255], milky ? .06 : 0)), alpha: allClear ? .4 : milky ? .95 : .9, f: 1, milk: milky, clear: allClear }];
+  }
+  // 不透明材料的平均色，用来给透明层上色
+  let tw = 0, ta = [0, 0, 0];
+  for (const k of keys) { const c = cls[k]; if (c.clear === c.parts || c.milk * 2 >= c.parts) continue; ta = ta.map((v, i) => v + c.acc[i]); tw += c.w; }
+  const tint = tw ? ta.map(v => v / tw) : null;
+  const out = keys.map(k => {
+    const c = cls[k]; let col = c.acc.map(v => v / c.w); const clear = c.clear === c.parts, milk = c.milk * 2 >= c.parts;
+    // 透明的那层（气泡水、透明的酒）会被下面的颜色染上，只是更浅：像手绘图里整杯都是饮料色，而不是上半杯一片白
+    col = clear ? (tint ? mixRgb(tint, [255, 255, 255], .3) : mixRgb(col, mixAll, .55)) : mixRgb(col, mixAll, .1);
+    return { col, alpha: clear ? (tint ? .72 : .38) : milk ? .96 : .9, f: c.parts / total, milk, clear };
+  });
+  // 奶层带一点上面那层的颜色（奶茶色、拿铁色），不是一片白
+  out.forEach((b, i) => { const up = out[i + 1]; if (b.milk && up && !up.milk) {
+    // 先把上层颜色提亮再混进奶里，只借色相不借暗度，避免深色咖啡把奶染灰；再往奶油色偏一点
+    const light = mixRgb(up.col, [255, 244, 226], .35);
+    b.col = mixRgb(mixRgb(b.col, light, .5), [246, 226, 196], .15);
+  } });
+  return out.map(b => ({ ...b, col: rgb2hex(b.col) }));
+}
+// 液体：每层是一块从“下沿”一直铺到液面的色块，下沿用噪声扭成不规则的晕染边，奶层上方画成奶纹
+// 有手绘分层素材的杯子（LAYERED）：液体用灰度液体图按每层颜色上色，奶用奶纹图
+// ===== 手绘外观图 =====
+// 每个杯子：后片 glass_{杯}_back、饮品层 drink_{杯}_{基底}_{加料}_{沉底}、前片 glass_{杯}_front，都是 1024 画布，原样叠放
+// 配方先归成「外观」，再查有没有画好的那张；画不出来的组合在材料面板上置灰
+const LOOKS = {
+  rocks: new Set(), round: new Set(), coupe: new Set(),   // 古典杯、圆肚杯也是一层层倒的新画法
+  highball: new Set(['clear_none_none', 'clear_yellow_none', 'clear_green_none', 'clear_orange_none', 'clear_pink_none', 'clear_purple_none',
+    'clear_none_red', 'clear_none_blue', 'clear_orange_red', 'clear_yellow_blue', 'amber_yellow_none', 'coffee_milk_none']),
+};
+const LAYERED = LOOKS;
+const LOOK_Y = { top: 46.9, surf: 51.9, bottom: 228.1 };   // 饮品层液面上沿 / 液面椭圆中心 / 杯底（换算到 200×260 坐标）
+const layImg = (glass, k, extra = '') => `<image href="${AP}glass_${glass}_${k}.webp?v=33" x="-60" y="-25" width="320" height="320"${extra}/>`;
+const canvasImg = (name, extra = '') => `<image href="${AP}${name}.webp?v=33" x="-60" y="-25" width="320" height="320"${extra}/>`;
+const JUICE_COLOR = { lemon: 'yellow', pineapple: 'yellow', mango: 'yellow', orange: 'orange', strawberry: 'pink', lychee: 'pink', lime: 'green', grape: 'purple' };
+function lookParts(r) {
+  const has = id => r.pours.some(p => p.id === id), parts = id => (r.pours.find(p => p.id === id) || {}).parts || 0;
+  const base = has('coffee') ? 'coffee' : has('blacktea') || has('whisky') ? 'amber' : has('jasmine') ? 'green' : has('coconut') ? 'cream' : 'clear';
+  let add = 'none';
+  if (has('milk') || (has('coconut') && base !== 'cream')) add = base === 'cream' ? 'none' : base === 'coffee' && !has('milk') ? 'coconut' : 'milk';
+  else {
+    const tally = {}; let best = 0;
+    r.pours.forEach(p => { const c = JUICE_COLOR[p.id]; if (!c) return; tally[c] = (tally[c] || 0) + p.parts; if (tally[c] > best) { best = tally[c]; add = c; } });
+  }
+  const sink = parts('grenadine') || parts('curacao') ? (parts('grenadine') >= parts('curacao') ? 'red' : 'blue') : 'none';
+  return { base, add, sink };
+}
+const lookKey = r => { const l = lookParts(r); return `${l.base}_${l.add}_${l.sink}`; };
+// 当前配方显示哪张：有对应的图就用；还在半路（比如只倒了红茶）就用同基底里最接近的那张
+function lookFor(r) {
+  const set = LOOKS[r.glass]; if (!set || !r.pours.length) return null;
+  const k = lookKey(r); if (set.has(k)) return k;
+  const l = lookParts(r); let best = null, bs = -1;
+  for (const c of set) { const [b, a, sk] = c.split('_'); if (b !== l.base) continue; const sc = (a === l.add ? 4 : a === 'none' ? 2 : 0) + (sk === l.sink ? 2 : sk === 'none' ? 1 : 0); if (sc > bs) { bs = sc; best = c; } }
+  return best;
+}
+// ===== 一层层倒进去 =====
+// 每种颜色用一张手绘饮品图当「颜料」，按倒入的份数从杯底往上叠：每倒一份液面就涨一截，新倒的颜色叠在上面，交界处晕开
+// 顺序和分层规则一致：糖浆沉底 → 奶 → 基底（摇匀成一层）→ 果汁（按倒入顺序）；透明的基底会被上面的果汁染色
+const FAM_SRC = {
+  // 每种颜色一张手绘满杯纯色液体 fill_{杯}_{颜色}，加一张液面高光 surface_{杯}
+  highball: { fills: ['clear','yellow','orange','pink','green','purple','red','blue','amber','coffee','milk','tea','cream','lemon','pineapple','strawberry','lychee'],
+    surf: { w: 279, h: 40.6, dx: 139.3, dy: 20.4 } },
+  rocks: { fills: ['clear','yellow','orange','pink','green','purple','red','blue','amber','coffee','milk','tea','cream','lemon','pineapple','strawberry','lychee'], surf: { w: 424, h: 44, dx: 212, dy: 22 } },
+  round: { fills: ['clear','yellow','orange','pink','green','purple','red','blue','amber','coffee','milk','tea','cream','lemon','pineapple','strawberry','lychee'], surf: { w: 360, h: 72, dx: 180, dy: 36 } },
+  coupe: { fills: ['clear','yellow','orange','pink','green','purple','red','blue','amber','coffee','milk','tea','cream','lemon','pineapple','strawberry','lychee'], surf: { w: 490, h: 92, dx: 245, dy: 46 } },
+};
+const FAM_OF = { soda: 'clear', gin: 'clear', rum: 'clear', vodka: 'clear', tequila: 'clear', blacktea: 'amber', whisky: 'amber', jasmine: 'tea', coffee: 'coffee', coconut: 'cream', milk: 'milk', grenadine: 'red', curacao: 'blue', ...JUICE_COLOR,
+  lemon: 'lemon', pineapple: 'pineapple', strawberry: 'strawberry', lychee: 'lychee' };   // 这四种从黄、粉两张色卡里调出来：柠檬淡黄、菠萝金黄、草莓深红、荔枝浅粉
+const FAM_COL = { clear: '#f3efe6', yellow: '#f6d977', green: '#cfe27e', orange: '#f3a54c', pink: '#f1a2a6', purple: '#c6a2dc', red: '#d93a4e', blue: '#56a6e8', amber: '#d88b42', coffee: '#9b5d33', milk: '#f2e4cf', tea: '#dfe39c', cream: '#f5eee1', lemon: '#f3ec9a', pineapple: '#f5c041', strawberry: '#e9455a', lychee: '#f4d2d4' };
+// 冰块的位置照着手绘饮品图里那三块摆（200×260 坐标），一开始就在杯里，液体倒进来漫过它们
+// 少冰 2 块、正常 3 块、多冰 4 块，一块包含一块（切换冰量时冰块不跳）
+const STACK_ICE = { highball: (() => { const c = [{ x: 92.5, y: 194, w: 56, rot: -4 }, { x: 109.7, y: 149, w: 54, rot: 16 }, { x: 91, y: 105, w: 53, rot: -12 }, { x: 108, y: 64, w: 50, rot: 10 }]; return { 1: c.slice(0, 2), 2: c.slice(0, 3), 3: c.slice(0, 4) }; })() };
+// 手绘冰块到了就把对应杯子改成 true：ice_{杯}_{less|normal|more|sphere}.webp，整张 1024 画布叠在液体上面
+const ICE_ART = { highball: true, rocks: true, round: true };
+const RIM_Y = { highball: 189, rocks: 348, round: 310, coupe: 239 };   // 盐边/糖边整圈在 1024 画布里的杯口中线，前后半圈从这里分开
+const ICE_AMT_NAME = { 1: 'less', 2: 'normal', 3: 'more' };
+const STACK_PX = { highball: { top: 230, bottom: 810, cx: 512, rx: 136, ry: 16 }, rocks: { top: 387, bottom: 718, cx: 512, rx: 212, ry: 22 }, round: { top: 333, bottom: 764, cx: 512, rx: 180, ry: 36 }, coupe: { top: 204, bottom: 421, cx: 512, rx: 245, ry: 46 } };   // 饮品图里液体的上沿、杯底、中线、半宽（1024 画布）
+function famBands(r) {
+  const ps = r.pours.filter(p => FAM_OF[p.id]); const honey = (r.pours.find(p => p.id === 'honey') || {}).parts || 0;
+  const sinks = ps.filter(p => FAM_OF[p.id] === 'red' || FAM_OF[p.id] === 'blue');
+  const milks = ps.filter(p => FAM_OF[p.id] === 'milk' || FAM_OF[p.id] === 'cream');
+  const bases = ps.filter(p => BASES[p.id] && !milks.includes(p));
+  const juices = ps.filter(p => !BASES[p.id] && !sinks.includes(p) && !milks.includes(p));
+  const out = [];
+  sinks.forEach(p => out.push({ fam: FAM_OF[p.id], parts: p.parts }));
+  // 牛奶遇到透明的基底（气泡水、白酒）：像果汁一样把整杯染成奶白，不分层
+  const mixMilk = milks.some(p => FAM_OF[p.id] === 'milk') && bases.length && bases.every(p => FAM_OF[p.id] === 'clear');
+  if (mixMilk) out.push({ fam: 'milk', parts: milks.reduce((a, p) => a + p.parts, 0) + bases.reduce((a, p) => a + p.parts, 0) });
+  else if (milks.length) out.push({ fam: milks.some(p => FAM_OF[p.id] === 'milk') ? 'milk' : 'cream', parts: milks.reduce((a, p) => a + p.parts, 0) });
+  if (bases.length && !mixMilk) {
+    // 两种基底摇匀成一层：有颜色的那种说了算
+    const rank = ['coffee', 'amber', 'tea', 'clear'];
+    const fam = rank.find(f => bases.some(p => FAM_OF[p.id] === f));
+    const nb = { fam, parts: bases.reduce((a, p) => a + p.parts, 0) + honey };
+    // 红茶和绿茶混在一起：两张颜料按份数叠，颜色介于两者之间
+    const am = bases.filter(p => FAM_OF[p.id] === 'amber').reduce((a, p) => a + p.parts, 0), te = bases.filter(p => FAM_OF[p.id] === 'tea').reduce((a, p) => a + p.parts, 0);
+    if (am && te) { nb.fam = 'amber'; nb.over = 'tea'; nb.overA = te / (am + te); }
+    out.push(nb);
+  } else if (honey && out.length) out[out.length - 1].parts += honey;
+  juices.forEach(p => out.push({ fam: FAM_OF[p.id], parts: p.parts }));
+  // 透明基底被紧挨着的果汁染色（像手绘图里整杯都是果汁色）
+  for (let i = 0; i < out.length - 1; i++) if (out[i].fam === 'clear' && JUICE_COLOR_SET.has(out[i + 1].fam)) out[i].fam = out[i + 1].fam;
+  return out.reduce((a, b) => { const l = a[a.length - 1]; if (l && l.fam === b.fam && !l.over && !b.over) l.parts += b.parts; else a.push({ ...b }); return a; }, []);
+}
+const JUICE_COLOR_SET = new Set([...Object.values(JUICE_COLOR), 'lemon', 'pineapple', 'strawberry', 'lychee']);
+// 返回 { svg, surfU }：svg 是叠好的饮品（1024 画布坐标），surfU 是液面在 200×260 坐标里的高度（给浮在液面的装饰用）
+// 分界面：以 yb 为中心、跟杯口同样透视的椭圆（前缘比后缘低 k）。用一叠半透明的「弧线以上」区域叠出渐变
+function curvedMask(cid, yb, W, k, cx, rxb) {
+  const N = 14, paths = [];
+  for (let j = 1; j <= N; j++) {
+    const sOff = W - (2 * W) * (j - 1) / (N - 1), pts = [];
+    for (let x = 1024; x >= 0; x -= 16) { const u = (x - cx) / rxb, e = Math.abs(u) < 1 ? k * Math.sqrt(1 - u * u) : 0; pts.push(`${x} ${(yb + sOff + e).toFixed(1)}`); }
+    paths.push(`<path d="M0 -3000 L1024 -3000 L${pts.join(' L')} Z" fill="#fff" fill-opacity="${(1 / (N - j + 1)).toFixed(4)}"/>`);
+  }
+  return `<mask id="${cid}m" maskUnits="userSpaceOnUse" x="0" y="-3000" width="1024" height="4100">${paths.join('')}</mask>`;
+}
+function pourStackSVG(r, id, lvMul) {
+  const src = FAM_SRC[r.glass], bands = famBands(r), cap = GLASSES[r.glass].cap;
+  const total = bands.reduce((a, b) => a + b.parts, 0); if (!total) return null;
+  const { top: T0, bottom: B0, cx, rx, ry } = STACK_PX[r.glass];
+  // 杯里有冰，液面涨得比份数快一点：5/8 份大约到七成半，倒满 cap 份正好满杯
+  const f = Math.pow(Math.min(1, total / cap), .6) * lvMul; if (f < .02) return null;
+  const full = f > .995, top = B0 - (B0 - T0) * f, H = B0 - top, W = Math.max(34, Math.min(80, Math.round(.3 * (B0 - T0))));
+  const img1 = (fam, op) => `<image href="${AP}fill_${r.glass}_${src.fills.includes(fam) ? fam : 'clear'}.webp?v=33" x="0" y="0" width="1024" height="1024"${op ? ` opacity="${op.toFixed(2)}"` : ''}/>`;
+  const img = b => img1(b.fam) + (b.over ? img1(b.over, b.overA) : '');
+  const sy = top + ry;   // 液面椭圆的中心
+  const rxNow = Math.min(rx, GEO[r.glass].half(sy * .3125 - 25) / .3125);   // 液面低了杯子窄，椭圆跟着变窄（圆肚杯尤其明显）
+  const parts = []; let cum = 0;
+  bands.forEach((b, i) => {
+    const yb = B0 - H * cum / total; cum += b.parts; const yt = B0 - H * cum / total;
+    const rxb = Math.min(rx, GEO[r.glass].half(yb * .3125 - 25) / .3125), kk = ry * rxb / rx;
+    const last = i === bands.length - 1, y0 = last ? sy : Math.max(sy, yt - W - 90), y1 = i === 0 ? 1024 : yb + ry + W + kk;
+    const cid = `${id}pb${i}`;
+    let mask = '';
+    if (i > 0) mask = curvedMask(cid, yb + ry, W, kk, cx, rxb);   // 分界面的中心比「液面后缘」低 ry，和液面椭圆的中心对齐：上一层永远像一张椭圆盖在下一层上面
+    if (false) mask = `<linearGradient id="${cid}g" gradientUnits="userSpaceOnUse" x1="0" y1="${(yb + W).toFixed(0)}" x2="0" y2="${(yb - W).toFixed(0)}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${cid}m" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="url(#${cid}g)"/></mask>`;
+    const tmask = last ? '' : `<linearGradient id="${cid}tg" gradientUnits="userSpaceOnUse" x1="0" y1="${(yt - W).toFixed(0)}" x2="0" y2="${(yt - W - 90).toFixed(0)}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${cid}tm" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="url(#${cid}tg)"/></mask>`;
+    const inner = last ? img(b) : `<g mask="url(#${cid}tm)">${img(b)}</g>`;
+    parts.push(`${mask}${tmask}<clipPath id="${cid}"><rect x="0" y="${y0.toFixed(0)}" width="1024" height="${(y1 - y0).toFixed(0)}"/>${last ? `<ellipse cx="${cx}" cy="${sy.toFixed(1)}" rx="${rxNow.toFixed(1)}" ry="${ry}"/>` : ''}</clipPath><g clip-path="url(#${cid})"${i > 0 ? ` mask="url(#${cid}m)"` : ''}>${inner}</g>`);
+  });
+  // 液面：手绘的一圈高光，跟着液面高度走
+  const sf = src.surf, k = Math.min(1, rxNow / rx); parts.push(`<image href="${AP}surface_${r.glass}.webp?v=33" x="${(cx - sf.dx * k).toFixed(1)}" y="${(sy - sf.dy).toFixed(1)}" width="${(sf.w * k).toFixed(1)}" height="${sf.h}" preserveAspectRatio="none"/>`);
+  return { svg: `<g transform="translate(-60 -25) scale(.3125)" pointer-events="none">${parts.join('')}</g>`, surfU: sy * .3125 - 25 };
+}
+// 这个配方继续往下加材料，还能不能落到某张画好的图上
+function lookReachable(r) {
+  const set = LOOKS[r.glass]; if (!set || !r.pours.length) return true;
+  const l = lookParts(r);
+  for (const c of set) { const [b, a, sk] = c.split('_'); if (b === l.base && (l.add === 'none' || a === l.add) && (l.sink === 'none' || sk === l.sink)) return true; }
+  return false;
+}
+function tintFilter(fid, col, a, k = .42, o = .64) {
+  // 灰度素材上色：亮处接近原色，暗处稍深（不是直接相乘，避免发灰）
+  const [r, g, b] = hex2rgb(col).map(v => v / 255);
+  const row = (c, i) => [0, 1, 2].map(j => j === i ? (c * k).toFixed(3) : 0).join(' ') + ` 0 ${(c * o).toFixed(3)}`;
+  return `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${row(r, 0)}  ${row(g, 1)}  ${row(b, 2)}  0 0 0 ${a} 0"/></filter>`;
+}
+// 奶纹上色：素材里偏暗的纹路染成上层（茶、咖啡）的颜色，亮处是奶色，像茶往奶里晕开
+function milkFilter(fid, milk, tea, a) {
+  const m = hex2rgb(milk).map(v => v / 255), t = hex2rgb(tea).map(v => v / 255);
+  const row = i => { const d = m[i] - t[i]; return `${(3.18 * d).toFixed(3)} 0 0 0 ${(t[i] - 2.18 * d).toFixed(3)}`; };
+  return `<filter id="${fid}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${row(0)}  ${row(1)}  ${row(2)}  0 0 0 ${a} 0"/></filter>`;
+}
+function liquidSVG(id, bands, G, yL, cx, rnd, op, tex) {
+  if (!bands.length) return '';
+  const H = G.bottom - yL, out = [], sfx = op ? 'i' : '', n = bands.length;
+  const T = Math.max(12, Math.min(30, H * .2)), Hm = T / .39;
+  const paint = (b, i, attrs, h0) => tex
+    ? `${tintFilter(`${id}t${i}${sfx}`, b.col, b.alpha)}<g${attrs}>${layImg(tex, 'liquid', ` filter="url(#${id}t${i}${sfx})"`)}</g>`
+    : `<rect x="-10" y="${(h0 - 4).toFixed(1)}" width="220" height="${(G.bottom - h0 + 12).toFixed(1)}" fill="${b.col}" fill-opacity="${b.alpha}"${attrs}/>`;
+  // 每层的上沿（从杯底往上累加）
+  const tops = []; let c0 = 0; bands.forEach(b => { c0 += b.f; tops.push(G.bottom - H * c0); });
+  // 先画最上面一层铺满，再从上往下画下面的层，每层只铺到自己的上沿，上沿用晕染图虚化
+  // 这样上层是透明的（气泡水、透明的酒）时，不会透出杯底糖浆的颜色
+  out.push(paint(bands[n - 1], n - 1, '', yL - 12));
+  for (let i = n - 2; i >= 0; i--) {
+    const b = bands[i], wide = tex && b.milk && !bands[i + 1].milk ? 2 : 1, Hw = Hm * wide, yt = tops[i], my = yt - Hw * .45, mid = `${id}m${i}${sfx}`;
+    // 晕染图上下翻转：上面透明、下面不透明，过渡中线对准这一层的上沿
+    out.push(`<mask id="${mid}" maskUnits="userSpaceOnUse" x="-40" y="-60" width="280" height="380"><image href="${AP}blend_edge.webp" preserveAspectRatio="none" x="${cx - 100}" y="${my.toFixed(1)}" width="200" height="${Hw.toFixed(1)}" transform="translate(${i % 2 ? 2 * cx : 0} ${(2 * my + Hw).toFixed(1)}) scale(${i % 2 ? -1 : 1} -1)"/><rect x="-20" y="${(my + Hw - 1).toFixed(1)}" width="240" height="${(G.bottom - my - Hw + 20).toFixed(1)}" fill="#fff"/></mask>`);
+    const milkEdge = !tex && b.milk && !bands[i + 1].milk;
+    out.push(paint(b, i, ` mask="url(#${mid})"${milkEdge ? ` filter="url(#${id}mb)"` : ''}`, my));
+    if (milkEdge) {
+      // 没有手绘奶纹时：交界处几条奶色和上一层颜色的丝带，被噪声扭开
+      const mc = bands[i + 1].col, zone = Math.min(34, H * .3);
+      let s = '';
+      for (let j = 0; j < 11; j++) {
+        const y = yt - zone * .5 + rnd() * zone * 1.2, w = 20 + rnd() * 46, x = cx - 60 + rnd() * 120;
+        s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="${(1.6 + rnd() * 2.6).toFixed(1)}" fill="${j % 3 === 2 ? b.col : mc}" opacity="${(.55 + rnd() * .35).toFixed(2)}"/>`;
+      }
+      out.push(`<g filter="url(#${id}mb)">${s}</g>`);
+    }
+  }
+  // 奶纹：有奶的层，把奶纹图染成奶色叠上去（它会往上晕进茶、咖啡里）
+  const mk = bands.find(b => b.milk);
+  if (tex && mk) {
+    // 奶纹素材画在杯底到约 y=140 的位置；按奶层实际高度纵向缩放，压低对比让它偏奶白而不是发灰
+    const mi = bands.indexOf(mk), mt = tops[mi], s = Math.max(.35, Math.min(2, (G.bottom - mt) / (G.bottom - 155)));
+    const up = bands[mi + 1] && !bands[mi + 1].milk ? bands[mi + 1].col : mk.col;
+    out.push(`${milkFilter(`${id}mk${sfx}`, mk.col, up, 1)}<g transform="translate(0 ${(G.bottom * (1 - s)).toFixed(1)}) scale(1 ${s.toFixed(3)})">${layImg(tex, 'milk', ` filter="url(#${id}mk${sfx})"`)}</g>`);
+  }
+  // 透光：左侧一道高光、中间微微提亮（有手绘素材时由杯子前片负责）
+  if (!tex) out.push(`<rect x="0" y="${yL}" width="200" height="${H + 6}" fill="url(#${id}gl)"/>`);
+  const cid = id + 'lv' + sfx;
+  // 整体提一点饱和度，手绘图的饮料颜色都比较鲜
+  return `<filter id="${cid}s" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.3"/></filter><clipPath id="${cid}"><rect x="-20" y="${yL}" width="240" height="${H + 20}"/></clipPath><g clip-path="url(#${cid})"${op ? ` opacity="${op}"` : ''}><g filter="url(#${cid}s)">${out.join('')}</g></g>`;
+}
+function liquidDefs(id, seed, hw) {
+  return `<filter id="${id}sf" filterUnits="userSpaceOnUse" x="-40" y="-60" width="280" height="380"><feTurbulence type="fractalNoise" baseFrequency=".03 .08" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="${id}mb" filterUnits="userSpaceOnUse" x="-40" y="-60" width="280" height="380"><feTurbulence type="fractalNoise" baseFrequency=".022 .055" numOctaves="3" seed="${seed + 7}"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3.2"/></filter>
+    <linearGradient id="${id}gl" gradientUnits="userSpaceOnUse" x1="${100 - hw}" y1="0" x2="${100 + hw}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".32"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+}
+
+// ===== 画一杯 =====
+const AP = 'a/';
+const STEMMED = { goblet: 1, coupe: 1, martini: 1, hurricane: 1, flower: 1 };
+function icePieces(sh, amt) { if (sh === 'sphere') return 1; if (sh === 'cube') return amt; return [0, 2, 3, 4][amt] || 0; }
+// opts: { level: 0..1 液体倍率(喝的时候用), drag: 装饰可拖, coaster, fit }
+// 16 杯预设直接用手绘成品图（a/menu_*.webp，512×512），数字是图里杯子的实际范围 [x0, y0, x1, y1]
+const MENU_PIC = {"qingzhi":[148,39,365,472],"guihua":[21,119,491,472],"chengpi":[21,104,491,472],"luoshen":[79,39,434,472],"fengmi":[45,39,467,472],"shengdan":[142,128,369,465],"xixue":[210,73,301,442],"maibo":[144,138,367,442],"wuhou":[78,39,431,472],"yunduo":[168,37,342,474],"shengye":[50,39,461,472],"ningmeng":[157,37,353,473],"yinghua":[69,38,441,473],"wanxia":[170,38,340,473],"senlin":[161,38,350,473],"landiao":[157,37,354,474],"luori":[159,37,351,474],"bohe":[163,37,346,474],"meigui":[90,38,420,473],"xiaye":[106,38,405,473],"haian":[146,37,364,474],"gouhuo":[96,38,415,473],"xingguang":[117,38,394,474],"muwu":[96,38,415,473]};
+// 预设和 DIY 用同一套画法（同样的配方画出来一模一样）；手绘成品图只作为调素材的参考。改成 true 可切回成品图
+const USE_PAINTED = true;
+if (USE_PAINTED) MENU.forEach(m => { m.recipe.pic = m.id; m.recipe.art = true; });   // 预设酒单用手绘成品图
+// 预设配方按 DIY 的倒入顺序排（先基底、再果汁/糖浆），这样照着菜单调出来的和菜单上的那杯完全一样
+MENU.forEach(m => { const ps = m.recipe.pours; m.recipe.pours = ps.filter(p => BASES[p.id]).concat(ps.filter(p => !BASES[p.id])); });
+// 海岸改用高球杯；冰按杯子统一（和 DIY 一样由杯子决定）
+MENU.forEach(m => { if (GLASS_ORDER.includes(m.recipe.glass)) m.recipe.ice = iceFor(m.recipe.glass); delete m.recipe.mix; });
+function matchPreset(r) {
+  return null;   // 不再把「配方和菜单一样」的自调饮品换成菜单图，一律按用户自己调的画法
+  if (!r.glass || !r.pours.length || r.mix === 'mix') return null;
+  const key = x => [x.glass, x.ice && x.ice.shape !== 'none' ? x.ice.shape : 'none', x.pours.map(p => p.id).filter(id => id !== 'honey').sort().join(','), x.garnish.map(g => g.id).sort().join(',')].join('|');
+  const k = key(r), m = MENU.find(m => key(m.recipe) === k);
+  return m ? m.id : null;
+}
+// 调饮台上：把成品图缩放对齐到同款空杯的位置（杯底、杯身宽度对齐），换图时杯子不跳
+const PIC_BODY = {"wuhou":[472,340,254],"yunduo":[474,159,253.5],"shengye":[472,410,255],"ningmeng":[473,138,228],"yinghua":[473,372,255],"wanxia":[473,167,254.5],"senlin":[473,172,258],"landiao":[474,145,232.5],"luori":[474,149,235.5],"bohe":[474,159,243.5],"meigui":[473,181,240.5],"xiaye":[473,186,254],"haian":[474,164,273],"gouhuo":[473,305,253.5],"xingguang":[474,165,255.5],"muwu":[473,305,254.5]};
+const CUP_BODY = {"round":[412,263,255.5],"highball":[443,150,254],"rocks":[414,228,254],"goblet":[444,152,256],"coupe":[437,181,255.5],"martini":[442,174,254],"hurricane":[442,166,255],"flower":[442,157,256.5],"flute":[449,117,255.5]};
+function picOnStage(pid, glass) {
+  const [py, pw, pcx] = PIC_BODY[pid], [cy, cw, ccx] = CUP_BODY[glass], k = .625, s = cw * k / pw;
+  const x = -60 + ccx * k - pcx * s, y = -25 + cy * k - py * s;
+  return `<svg class="drink" viewBox="0 0 200 260" overflow="visible" xmlns="http://www.w3.org/2000/svg"><image href="${AP}menu_${pid}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(512 * s).toFixed(1)}" height="${(512 * s).toFixed(1)}"/></svg>`;
+}
+// 限定饮品的喝掉动画：素材分层交付（见 UI素材标准 第十二节），到位后把 on 改成 true，并填上液体顶、底（1024 画布的 y）
+const SPECIAL_LAYERS = {
+  xixue: { on: false, top: 0, bottom: 0, layers: ['back', 'liquid', 'surface', 'front'] },
+  maibo: { on: false, top: 0, bottom: 0, layers: ['liquid', 'surface', 'front'] },
+  shengdan: { on: false, top: 0, bottom: 0, layers: ['back', 'liquid', 'float', 'steam', 'front'] },
+};
+function specialLayers(pid, lv, id) {
+  const L = SPECIAL_LAYERS[pid], img = n => `<image href="${AP}sp_${pid}_${n}.webp?v=1" x="0" y="0" width="1024" height="1024"/>`, has = n => L.layers.includes(n);
+  const cut = L.bottom - (L.bottom - L.top) * lv, drop = (L.bottom - L.top) * (1 - lv);
+  return `<clipPath id="${id}l"><rect x="0" y="${cut.toFixed(1)}" width="1024" height="${(1024 - cut).toFixed(1)}"/></clipPath><clipPath id="${id}f"><rect x="0" y="0" width="1024" height="${L.bottom}"/></clipPath><g transform="scale(.5)">${has('back') ? img('back') : ''}<g clip-path="url(#${id}l)">${img('liquid')}</g><g clip-path="url(#${id}f)"><g transform="translate(0 ${drop.toFixed(1)})">${has('surface') ? img('surface') : ''}${has('float') ? img('float') : ''}</g></g>${has('steam') ? `<g opacity="${lv.toFixed(2)}">${img('steam')}</g>` : ''}${img('front')}</g>`;
+}
+// 带把手的杯子：杯身中心在整张图宽度的哪个位置（居中时以杯身为准，把手伸到一边）
+const MENU_BODY = { qingzhi: .39 };   // 同上，但走普通杯子的大小和位置
+const MENU_CX = { guihua: .39, chengpi: .40, fengmi: .36 };
+function picSVG(pid, opts) {
+  if (!opts.thumb && !opts.coaster && opts.glass) return picOnStage(pid, opts.glass);
+  const [x0, y0, x1, y1] = MENU_PIC[pid], pad = 8, h = y1 - y0, cx = MENU_BODY[pid] ? x0 + MENU_BODY[pid] * (x1 - x0) : (x0 + x1) / 2;
+  let w = Math.max(x1 - x0, h * .75) + pad * 2, top = y0 - pad, H = h + pad * 2, coaster = '';
+  if (opts.coaster && MENU_CX[pid]) {
+    // 把手杯：和标准杯同样的杯底位置和显示高度；以杯身为中心，把手伸出去
+    const bw = x1 - x0, bcx = x0 + MENU_CX[pid] * bw, sc = Math.min(.57, 250 / bw), vw = 210 / sc, vh = 262 / sc;
+    const sh = `<ellipse cx="${bcx.toFixed(1)}" cy="${y1 - 4}" rx="${(bw * .34).toFixed(1)}" ry="9" fill="#6b4a2e" opacity=".12"/>`;
+    return `<svg class="drink" style="overflow:visible" viewBox="${(bcx - vw / 2).toFixed(1)} ${(490 - vh).toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${sh}<image href="${AP}menu_${pid}.webp" x="0" y="0" width="512" height="512"/></svg>`;
+  }
+  if (opts.coaster) {
+    // 不要杯垫：底下一道淡影子，留点边距
+    coaster = `<ellipse cx="${cx}" cy="${y1 - 4}" rx="${((x1 - x0) * .42).toFixed(1)}" ry="9" fill="#6b4a2e" opacity=".12"/>`;
+    H += 10;
+  }
+  return `<svg class="drink"${MENU_BODY[pid] ? ' style="overflow:visible"' : ''} viewBox="${(cx - w / 2).toFixed(1)} ${top} ${w.toFixed(1)} ${H.toFixed(1)}" xmlns="http://www.w3.org/2000/svg">${coaster}${(SPECIAL_LAYERS[pid] && SPECIAL_LAYERS[pid].on) ? specialLayers(pid, opts.level == null ? 1 : opts.level, 'sp' + (++UID)) : `<image href="${AP}menu_${pid}.webp" x="0" y="0" width="512" height="512"${opts.level == null ? '' : ` opacity="${(.15 + .85 * Math.pow(Math.max(0, opts.level), .6)).toFixed(2)}"`}/>`}</svg>`;
+}
+function drinkSVG(r, opts = {}) {
+  if (USE_PAINTED && r.pic && MENU_PIC[r.pic] && (!LOOKS[r.glass] || r.art)) return picSVG(r.pic, opts);
+  // 自己调的和某杯预设一模一样（杯子、冰的形状、材料种类、装饰都相同，份数不管）时，直接用那杯的手绘图
+  if (USE_PAINTED && !LOOKS[r.glass] && opts.level == null && !opts.noMatch && (!opts.drag || !r.garnish.length)) { const m = matchPreset(r); if (m) return picSVG(m, { ...opts, glass: r.glass }); }
+  const id = 'd' + (++UID);
+  const g = GLASSES[r.glass], G = GEO[r.glass];
+  const cx = 100;
+  if (!g) return '';
+  const look = liquidLook(r); const T = totals(r);
+  const sh = r.ice ? r.ice.shape : 'none', amt = r.ice ? r.ice.amount : 0;
+  const dispFrac = sh === 'none' ? 0 : sh === 'sphere' ? .18 : [0, .08, .16, .26][amt];
+  const lvMul = opts.level == null ? 1 : opts.level;
+  const stack = FAM_SRC[r.glass] ? pourStackSVG(r, id, lvMul) : undefined;   // undefined = 这个杯子还没有手绘图
+  const lk = stack === undefined ? undefined : stack ? 'stack' : null;
+  const frac = T.all ? Math.min(.93, (T.all / g.cap + dispFrac) * .9) * lvMul : 0;
+  const yL = lk !== undefined ? (stack ? stack.surfU : G.bottom + 1) : frac > 0.005 ? G.levelY(frac) : G.bottom + 1;
+  const hasLiquid = lk !== undefined ? !!stack : frac > 0.005;
+  const out = [];
+  out.push(`<defs><clipPath id="${id}c"><path d="${profPath(g.inner)}"/></clipPath>
+    ${liquidDefs(id, hashStr(r.glass + r.pours.map(p => p.id).join()) % 97, Math.max(...g.inner.map(x => x[1])))}
+    <filter id="${id}ih" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.3 1.4 .5 0 -2.45"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <filter id="${id}ib"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <linearGradient id="${id}hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="${id}lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${id}cu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9562d"/><stop offset=".3" stop-color="#e7a46f"/><stop offset=".55" stop-color="#c9784a"/><stop offset="1" stop-color="#8f4524"/></linearGradient></defs>`);
+  const cupImg = op => `<image href="${AP}cup_${g.img}.webp" x="-60" y="-25" width="320" height="320"${op ? ` opacity="${op}"` : ''}/>`;
+  const lay = LAYERED[r.glass] ? r.glass : null;
+  if (lay) out.push(layImg(lay, 'back'));
+  else if (g.kind === 'img') out.push(cupImg());
+  else {
+    if (g.kind === 'stem') { const [s0, s1, sw] = g.stem, [by, bw] = g.base; out.push(`<rect x="${cx - sw}" y="${s0}" width="${sw * 2}" height="${s1 - s0 + 2}" fill="rgba(225,238,243,.75)" stroke="rgba(150,135,115,.7)" stroke-width="1.2"/><ellipse cx="${cx}" cy="${by}" rx="${bw}" ry="6" fill="rgba(225,238,243,.8)" stroke="rgba(150,135,115,.7)" stroke-width="1.4"/>`); }
+    if (g.kind !== 'copper') out.push(`<path d="${profPath(g.outer)}" fill="rgba(240,246,246,.45)" stroke="rgba(150,135,115,.75)" stroke-width="1.6"/>`);
+  }
+  // 杯内
+  const inside = [];
+  if (lk !== undefined) {
+    // 手绘饮品层：液体、冰、奶纹都画好了，原样放；喝的时候从上往下截掉
+    if (stack) out.push(stack.svg);
+    if (stack && look.fizz) {
+      const rnd = mulberry32(hashStr(r.pours.map(p => p.id + p.parts).join())), bub = [];
+      for (let i = 0; i < 16; i++) { const y = yL + 6 + rnd() * Math.max(4, G.bottom - yL - 10); const hw = G.half(y) * .82; const x = cx - hw + rnd() * hw * 2; bub.push(`<circle class="bub" style="animation-delay:${(rnd() * 2.4).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1 + rnd() * 1.6).toFixed(1)}" fill="rgba(255,255,255,.55)" stroke="rgba(150,120,95,.55)" stroke-width=".45"/>`); }
+      out.push(`<clipPath id="${id}bq"><rect x="0" y="${(yL + 3).toFixed(1)}" width="200" height="${(G.bottom - yL).toFixed(1)}"/></clipPath><g clip-path="url(#${id}c)" pointer-events="none"><g clip-path="url(#${id}bq)">${bub.join('')}</g></g>`);   // 气泡只在液面以下
+    }
+    // 冰块叠在液体上面，不跟着液面截（等 ice_{杯} 画好后换成手绘冰）
+    if (ICE_ART[r.glass] && sh !== 'none') out.push(`<image href="${AP}ice_${r.glass}_${sh === 'sphere' ? 'sphere' : ICE_AMT_NAME[amt]}.webp?v=33" x="-60" y="-25" width="320" height="320" pointer-events="none"/>`);
+    const ices = ICE_ART[r.glass] || sh === 'none' ? [] : STACK_ICE[r.glass] ? (STACK_ICE[r.glass][amt] || []).map(c => ({ ...c, h: c.w / (ASSET.items[ICE[sh].img] || 1) })) : iceLayout(r, G, yL, !!stack);
+    if (ices.length) {
+      const iceG = (c, attrs) => `<g transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.rot})"><image href="${AP}${ICE[sh].img}.webp" x="${(-c.w / 2).toFixed(1)}" y="${(-c.h / 2).toFixed(1)}" width="${c.w.toFixed(1)}" height="${c.h.toFixed(1)}"${attrs}/></g>`;
+      out.push(`<g clip-path="url(#${id}c)"><g opacity="${stack ? .14 : .3}">${ices.map(c => iceG(c, ` filter="url(#${id}ib)"`)).join('')}</g><g opacity=".75">${ices.map(c => iceG(c, ` filter="url(#${id}ih)"`)).join('')}</g>${stack ? '' : `<g opacity=".22">${ices.map(c => iceG(c, '')).join('')}</g>`}</g>`);
+    }
+  } else {
+  const rnd = mulberry32(hashStr(r.glass + sh + amt));
+  // 液面以上的空杯部分：盖一层淡淡的玻璃雾，不让背景直接透出来像挖了个洞
+  if (hasLiquid && lay) inside.push(`<rect x="0" y="${G.top - 30}" width="200" height="${(yL - G.top + 30).toFixed(1)}" fill="url(#${id}hs)"/>`);
+  if (hasLiquid) {
+    inside.push(liquidSVG(id, look.bands, G, yL, cx, mulberry32(hashStr(r.pours.map(p => p.id + p.parts).join())), 0, lay));
+    inside.push(`<rect x="0" y="${yL}" width="200" height="${G.bottom - yL + 4}" fill="url(#${id}lq)"/>`);
+    if (look.fizz) { for (let i = 0; i < 14; i++) { const y = yL + 6 + rnd() * Math.max(4, G.bottom - yL - 8); const x = cx - G.half(y) * .8 + rnd() * G.half(y) * 1.6; inside.push(`<circle class="bub" style="animation-delay:${(rnd() * 2.4).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1 + rnd() * 1.6).toFixed(1)}" fill="#fff" opacity=".85"/>`); } }
+    const hw = G.half(yL), topB = look.bands[look.bands.length - 1];
+    inside.push(`<ellipse cx="${cx}" cy="${yL}" rx="${hw}" ry="${Math.min(4, hw * .1)}" fill="${rgb2hex(mixRgb(hex2rgb(topB.col), [255, 255, 255], .4))}" opacity="${Math.min(1, topB.alpha + .1)}"/>`);
+  }
+  // 冰块：不直接贴冰块图（会把液体压暗）。用冰块轮廓提亮一层，再只取图里最亮的边和高光，像透明的冰泡在饮料里
+  const ices = iceLayout(r, G, yL, hasLiquid), milky = hasLiquid && look.bands.some(b => b.milk);
+  const iceG = (c, attrs) => `<g transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.rot})"><image href="${AP}${ICE[sh].img}.webp" x="${(-c.w / 2).toFixed(1)}" y="${(-c.h / 2).toFixed(1)}" width="${c.w.toFixed(1)}" height="${c.h.toFixed(1)}"${attrs}/></g>`;
+  if (ices.length) {
+    inside.push(`<g opacity="${hasLiquid ? (milky ? .08 : .1) : .3}">${ices.map(c => iceG(c, ` filter="url(#${id}ib)"`)).join('')}</g>`);
+    if (hasLiquid && sh !== 'none') inside.push(`<g opacity=".18">${liquidSVG(id + 'x', look.bands, G, yL, cx, mulberry32(hashStr(r.pours.map(p => p.id + p.parts).join())), 1, lay)}</g>`);
+    inside.push(`<g opacity="${milky ? .5 : .7}">${ices.map(c => iceG(c, ` filter="url(#${id}ih)"`)).join('')}</g>`);
+    if (!hasLiquid) inside.push(`<g opacity=".22">${ices.map(c => iceG(c, '')).join('')}</g>`);
+  }
+  if (hasLiquid) { const topB = look.bands[look.bands.length - 1]; inside.push(`<ellipse cx="${cx}" cy="${yL}" rx="${G.half(yL)}" ry="${Math.min(4, G.half(yL) * .1)}" fill="${rgb2hex(mixRgb(hex2rgb(topB.col), [255, 255, 255], .4))}" opacity=".8"/>`); }
+  out.push(`<g clip-path="url(#${id}c)">${inside.join('')}</g>`);
+  }
+  const gids = r.garnish.map(x => x.id);
+  let creamEl = '';
+  if (gids.includes('cream')) {
+    // 奶油蓬蓬地堆在液面上，尖尖一定高出杯口
+    const lip = g.lip || G.top, y0 = hasLiquid ? yL : G.bottom - 6;
+    let w = Math.min(G.half(Math.max(G.top, y0)) * 2 * 1.08, 120), h0 = w / ASSET.items.gar_cream * 1.15;
+    let h = Math.max(h0, Math.min(h0 * 1.5, (y0 - lip) + h0 * .55));
+    let bot = Math.min(y0 + h * .1, lip - h * .45 + h);
+    creamEl = `<image href="${AP}gar_cream.webp" x="${(cx - w / 2).toFixed(1)}" y="${(bot - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>`;
+  }
+  // 浮在液面、插在杯里的装饰放在杯口后面：先画，再盖一层杯身和杯口前沿
+  const behind = [], rim = [], front = [];
+  r.garnish.forEach((gm, i) => {
+    const def = GARNISH[gm.id]; if (!def || def.fixed) return;
+    if (lay && gm.id === 'ribbon') { front.push(`<g pointer-events="none">${canvasImg(`ribbon_${lay}`)}</g>`); return; }
+    const p = garnishPos(r, gm, yL, hasLiquid);
+    const el = `<g class="gar${opts.drag ? ' drag' : ''}" data-gi="${i}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${garnishArt(gm.id, r.glass)}</g>`;
+    if (g.kind !== 'img') front.push(el);
+    else if (gm.x != null && Math.abs(gm.x - cx) > g.outer[0][1] - 6) front.push(el);   // 拖到杯子外面的：整个画出来，别被杯口后面的裁剪切掉
+    else if (def.place === 'float' || def.place === 'pick') behind.push(el);
+    else if (def.place === 'rim') rim.push(el);
+    else front.push(el);
+  });
+  if (creamEl) behind.unshift(creamEl);
+  // 杯子盖层只管遮挡，不挡拖动
+  const veil = (op, clip) => `<g pointer-events="none"${clip ? ` clip-path="url(#${clip})"` : ''}>${cupImg(op)}</g>`;
+  const rimOn = lay && (gids.includes('salt_rim') || gids.includes('sugar_rim')), rimName = `rim_${gids.includes('sugar_rim') ? 'sugar' : 'salt'}_${lay}`;
+  // 盐边/糖边：后半圈在装饰后面，前半圈压在装饰前面（环在 1024 画布 y≈189 处分前后）
+  if (rimOn) out.push(`<clipPath id="${id}rb"><rect x="-60" y="-25" width="320" height="${(RIM_Y[lay]*.3125).toFixed(2)}"/></clipPath><clipPath id="${id}rf"><rect x="-60" y="${(RIM_Y[lay]*.3125-25).toFixed(2)}" width="320" height="300"/></clipPath><g pointer-events="none" clip-path="url(#${id}rb)">${canvasImg(rimName)}</g>`);
+  if (behind.length && lay) out.push(behind.join(''));
+  else if (behind.length && g.kind === 'img') { const t0 = g.inner[0]; out.push(`<clipPath id="${id}b"><path d="M-60 -80 H260 V${t0[0]} H${cx + t0[1]} ${profPath(g.inner).replace(/^M/, 'L').replace(/Z$/, '')} L${cx + t0[1]} ${t0[0]} H-60 Z"/></clipPath><g clip-path="url(#${id}b)">${behind.join('')}</g>`); }
+  if (lay) {
+    // 杯子前片本身就是半透明的：装饰先画，前片最后整张盖上，杯里的部分自然隔着玻璃
+    out.push(rim.join(''), `<g pointer-events="none">${layImg(lay, 'front')}</g>`);
+  }
+  else if (g.kind === 'img') {
+    out.push(veil(.12));
+    // 挂在杯沿的：整片画出来，杯口以下、杯身范围内的那部分再盖一层杯壁，看起来是卡进杯口
+    if (rim.length) {
+      // 只有落进杯身里（杯口以下、杯子内轮廓以内）的那部分隔着玻璃变淡；杯外的部分照常显示
+      const prof = [[g.lip, G.half(g.lip)]].concat(g.inner.filter(p => p[0] > g.lip)), box = profPath(prof);
+      out.push(`<clipPath id="${id}ro"><path clip-rule="evenodd" d="M-80 -120 H280 V320 H-80 Z ${box}"/></clipPath><clipPath id="${id}ri"><path d="${box}"/></clipPath>`,
+        `<g clip-path="url(#${id}ro)">${rim.join('')}</g>`,
+        `<g clip-path="url(#${id}ri)" opacity=".6">${rim.join('').replace(/class="gar[^"]*"/g, 'class="gar-ghost" pointer-events="none"')}</g>`);
+    }
+    // 杯口前沿：画一道细线压在装饰上（不再盖整条杯子图，避免一道白边）
+    if (behind.length || rim.length) { const ry0 = g.outer[0][0], rx = g.outer[0][1], ry = Math.max(2, g.lip - ry0); out.push(`<path d="M${cx - rx} ${ry0} A${rx} ${ry} 0 0 0 ${cx + rx} ${ry0}" fill="none" stroke="#b7a690" stroke-width="1.5" opacity=".85" pointer-events="none"/><path d="M${cx - rx * .7} ${ry0 + ry * .72} A${rx} ${ry} 0 0 0 ${cx - rx * .2} ${ry0 + ry * .98}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6" pointer-events="none"/>`); }
+  }
+  else if (g.kind === 'copper') {
+    const o = g.outer;
+    out.push(`<path d="M${cx + o[1][1] - 2} ${o[0][0] + 24} q30 2 30 34 q0 30 -32 36" fill="none" stroke="#b5643a" stroke-width="7" stroke-linecap="round"/><path d="${profPath(g.outer)}" fill="url(#${id}cu)" opacity=".86" stroke="#8f4524" stroke-width="1.4"/><path d="M${cx - o[0][1] + 10} ${o[0][0] + 10} L${cx - o[1][1] + 10} ${o[1][0] - 10}" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>`);
+    if (hasLiquid && yL < G.top + 26) out.push(`<ellipse cx="${cx}" cy="${G.top + 2}" rx="${o[0][1] - 4}" ry="4" fill="${look.col}" opacity=".9"/>`);
+  } else {
+    const t = g.inner[0][0], hwt = g.inner[0][1];
+    out.push(`<path d="M${cx - hwt + 7} ${t + 8} L${cx - G.half(G.bottom - 10) + 7} ${G.bottom - 12}" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>`);
+    const ot0 = g.outer[0]; out.push(`<ellipse cx="${cx}" cy="${ot0[0]}" rx="${ot0[1]}" ry="${Math.min(5, ot0[1] * .12)}" fill="none" stroke="rgba(150,135,115,.6)" stroke-width="1.2"/>`);
+  }
+  const ot = g.outer[0];
+  if (rimOn) out.push(`<g pointer-events="none" clip-path="url(#${id}rf)">${canvasImg(rimName)}</g>`);
+  else if (gids.includes('salt_rim') || gids.includes('sugar_rim')) {
+    const k = gids.includes('sugar_rim') ? 'gar_sugar_rim' : 'gar_salt_rim';
+    const back = 2 * ot[0] - (g.lip || ot[0] + 4), eh = Math.max(8, ((g.lip || ot[0] + 4) - back) * 1.3), ew = ot[1] * 2 * 1.06;
+    out.push(`<image href="${AP}${k}.webp" x="${(cx - ew / 2).toFixed(1)}" y="${(ot[0] - eh / 2).toFixed(1)}" width="${ew.toFixed(1)}" height="${eh.toFixed(1)}" preserveAspectRatio="none"/>`);
+  }
+  out.push(front.join(''));
+  let vb = opts.coaster ? `-20 ${(G_FOOT(g) - 249.9).toFixed(1)} 240 300` : '0 0 200 260';
+  if (opts.thumb) {
+    const top = g.outer[0][0], foot = G_FOOT(g) + 4, tall = r.garnish.some(x => ['cream', 'umbrella', 'straw', 'star', 'rosemary', 'cherries', 'mint', 'lemon', 'lime', 'orange', 'strawberry'].includes(x.id));
+    const y0 = top - 56, hw = Math.max(g.outer[0][1], ...g.inner.map(x => x[1] + 6)) + 10;
+    const w = Math.max(hw * 2, (foot - y0) * .62); vb = `${(100 - w / 2).toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${(foot - y0).toFixed(1)}`;
+  }
+  if (opts.stage && !opts.thumb && !opts.fit && !opts.coaster) vb = `0 ${(G_FOOT(g) - 249.9).toFixed(1)} 200 260`;   // 不同杯子杯底对齐到同一条桌面线
+  if (opts.fit) { const hw = Math.max(...g.outer.map(o => o[1])); const extra = 0; const y0 = g.outer[0][0] - 8; const y1 = (g.base ? g.base[0] + 8 : g.outer[g.outer.length - 1][0] + 6); const w = Math.max(hw * 2 + 16 + extra, (y1 - y0) * .55); vb = `${100 - w / 2 + extra / 2 - (extra ? 4 : 0)} ${y0} ${w} ${y1 - y0}`; }
+  // 不要杯垫了，饮品直接放在吧台上：只在杯脚下垫一道很淡的影子
+  const coaster = opts.coaster ? `<ellipse cx="100" cy="${G_FOOT(g) - 1}" rx="${(Math.max(...g.outer.map(o => o[1])) * .9).toFixed(1)}" ry="5" fill="#6b4a2e" opacity=".12"/>` : '';
+  return `<svg class="drink" viewBox="${vb}" overflow="visible" xmlns="http://www.w3.org/2000/svg">${coaster}${out.join('')}</svg>`;
+}
+function iceLayout(r, G, yL, hasLiquid) {
+  const sh = r.ice ? r.ice.shape : 'none', amt = r.ice ? r.ice.amount : 0; if (sh === 'none' || !amt) return [];
+  const g = GLASSES[r.glass]; const maxHW = Math.max(...g.inner.map(x => x[1]));
+  const rnd = mulberry32(hashStr(r.glass + sh + amt)); const out = [];
+  const asp = ASSET.items[ICE[sh].img] || 1;
+  const piece = (x, y, w, rot) => out.push({ x, y, w, h: w / asp, rot: rot != null ? rot : Math.round((rnd() - .5) * 36) });
+  if (sh === 'sphere') { const w = Math.min(maxHW * 1.5, 74); piece(100, G.bottom - w * .47, w, 0); return out; }
+  const s = Math.min(maxHW * (sh === 'star' ? .8 : .74), 60);
+  // 少冰：两块，有液体就浮在液面，一高一低、各歪各的
+  if (amt === 1) {
+    if (hasLiquid) { const yc = yL + s * .18, hw = G.half(Math.min(G.bottom - 2, yc)); piece(100 - hw * .38 + rnd() * 6, yc + s * .04, s * .98, -18 + Math.round(rnd() * 14)); piece(100 + hw * .34 - rnd() * 6, yc + s * .16, s * 1.03, 14 + Math.round(rnd() * 16)); }
+    else { const y = G.bottom - s * .42, hw = G.half(y), span = Math.max(0, hw * 2 - s * 1.1); for (let i = 0; i < 2; i++) piece(100 - span / 2 + span * i, y - i * 3, s); }
+    return out;
+  }
+  // 正常约半杯、多冰约八成：一块一块往下丢，落在杯底或别的冰块上，自然堆起来，不上浮
+  const R = s * .44, targetTop = G.bottom - (G.bottom - G.top) * (amt === 2 ? .5 : .8);
+  const pts = [];
+  const fits = (x, y) => G.half(Math.min(G.bottom, y + R * .5)) >= Math.abs(x - 100) + R * .78 && G.half(Math.max(G.top, y - R * .5)) >= Math.abs(x - 100) + R * .7;
+  for (let n = 0; n < 40; n++) {
+    const cands = [];
+    for (let t = 0; t < 18; t++) {
+      const x = 100 + (rnd() * 2 - 1) * Math.max(2, maxHW - R * .8);
+      let y = G.bottom - R * .92;
+      for (const q of pts) { const dx = Math.abs(x - q.x), dmin = R * 1.72 * (q.k + 1) / 2; if (dx < dmin) y = Math.min(y, q.y - Math.sqrt(dmin * dmin - dx * dx)); }
+      while (!fits(x, y) && y > G.top) y -= 1.5;
+      if (y > G.top + R * .3) cands.push({ x, y });
+    }
+    if (!cands.length) break;
+    cands.sort((a, b) => b.y - a.y);
+    const c = cands[Math.floor(rnd() * Math.min(3, cands.length))];
+    const k = .92 + rnd() * .14;
+    pts.push({ x: c.x, y: c.y, k });
+    if (c.y - R < targetTop) break;
+  }
+  pts.forEach(q => piece(q.x, q.y, s * q.k, Math.round((rnd() - .5) * (sh === 'star' ? 80 : 60))));
+  return out;
+}
+function G_FOOT(g) { return g.kind === 'img' ? g.outer[1][0] - 2 : g.base ? g.base[0] : g.outer[g.outer.length - 1][0]; }
+// 装饰尺寸按杯子算：杯口宽决定水果/花的大小，杯子深度决定签子和吸管的长度（对照 16 杯成品图的比例）
+function garnishW(id, glass) {
+  const d = GARNISH[id]; if (!glass || !GLASSES[glass]) return d.w;
+  const g = GLASSES[glass], G = GEO[glass], rw = g.outer[0][1] * 2, deep = G.bottom - (g.lip || G.top);
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v)), asp = ASSET.items[d.img] || 1;
+  switch (id) {
+    case 'lemon': case 'orange': return cl(rw * .5, 46, 72);
+    case 'lime': return cl(rw * .5, 46, 70);
+    case 'strawberry': return cl(rw * .34, 32, 48);
+    case 'cherries': return 62;
+    case 'mint': return cl(rw * .5, 40, 62);
+    case 'pansy': return cl(rw * .42, 34, 54);
+    case 'blueberries': return cl(rw * .8, 54, 84);
+    case 'ribbon': return cl(rw * .5, 40, 60);
+    case 'umbrella': return cl(rw * .75, 60, 86);
+    case 'star': return cl(deep * .6 + 30, 60, 110) * asp;
+    case 'rosemary': return cl(deep * .55 + 34, 60, 110) * asp;
+    case 'straw': return cl(deep * .95 + 40, 80, 210) * asp;
+  }
+  return d.w;
+}
+function garnishArt(id, glass) {
+  const d = GARNISH[id];
+  if (d && d.img) {
+    const w = garnishW(id, glass), h = w / ASSET.items[d.img];
+    const im = `<image href="${AP}${d.img}.webp" x="${(-d.ax * w).toFixed(1)}" y="${(-d.ay * h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`;
+    // 吸管素材是斜的，扶正一点再插进杯里，不然会从杯壁穿出去
+    return id === 'straw' && glass ? `<g transform="rotate(-24)">${im}</g>` : im;
+  }
+  return '';
+}
+function garnishPos(r, gm, yL, hasLiquid) {
+  if (gm.x != null) return { x: gm.x, y: gm.y };
+  const G = GEO[r.glass], g = GLASSES[r.glass], cx = 100, top = g.outer[0][0], hwt = g.outer[0][1];
+  const def = GARNISH[gm.id], place = def.place, w = garnishW(gm.id, r.glass), h = w / (ASSET.items[def.img] || 1);
+  const idx = r.garnish.filter(x => GARNISH[x.id].place === place && x.x == null).indexOf(gm);
+  const surf = hasLiquid ? yL : G.bottom - 8, lip = g.lip || top;
+  // 杯沿：中心压在杯口边上，一半在杯外、一半卡进杯口
+  if (place === 'rim') { const dx = hwt - w * .06, y = lip - h * .1; return idx % 2 ? { x: cx - dx, y } : { x: cx + dx, y }; }
+  if (place === 'across') return { x: cx, y: top - 4 };
+  if (place === 'body') return STEMMED[r.glass] ? { x: cx, y: (G.bottom + G_FOOT(g)) / 2 } : { x: cx, y: (G.top + G.bottom) / 2 + 10 };
+  const hwIn = G.half(Math.max(G.top, Math.min(G.bottom, surf)));
+  if (place === 'float') { const slot = [-.32, .3, 0][idx % 3]; return { x: cx + slot * hwIn, y: Math.max(lip - 2, surf + 2) }; }
+  // 插在杯里：吸管戳到杯底，签子和小雨伞插进去一半
+  const pref = { star: -.4, rosemary: -.2, umbrella: .05, straw: .32 }[gm.id] || 0;
+  const slot = (pref + (idx > 1 ? .1 : 0)) * G.half(lip + 10);
+  const y = gm.id === 'straw' ? G.bottom - 6 : Math.min(G.bottom - 6, lip + h * (gm.id === 'umbrella' ? .42 : .5));
+  return { x: cx + slot, y };
+}
+// ===== 小图标 =====
+const imgTag = k => `<img src="${AP}${k}.webp" alt="" draggable="false">`;
+function bottleIcon(col, clear) {
+  return `<svg viewBox="0 0 48 56"><rect x="19" y="3" width="10" height="11" rx="2" fill="#d8c6a8" stroke="#8a6f55" stroke-width="1"/><path d="M14 18 Q14 14 19 14 H29 Q34 14 34 18 V49 Q34 53 30 53 H18 Q14 53 14 49Z" fill="${clear ? 'rgba(230,240,240,.9)' : col}" stroke="#8a6f55" stroke-width="1.2"/>${clear ? `<path d="M14 32 H34 V49 Q34 53 30 53 H18 Q14 53 14 49Z" fill="${col}" opacity=".7"/>` : ''}<rect x="17.5" y="28" width="13" height="11" rx="3" fill="#fff7e8" stroke="#c9b08c" stroke-width=".8"/></svg>`;
+}
+function bowlIcon(col) { return `<svg viewBox="0 0 48 56"><ellipse cx="24" cy="30" rx="18" ry="6" fill="${col}"/><path d="M6 30 Q8 50 24 50 Q40 50 42 30" fill="#fbf3e6" stroke="#8a6f55" stroke-width="1.2"/><ellipse cx="24" cy="30" rx="18" ry="6" fill="none" stroke="#8a6f55" stroke-width="1.2"/><path d="M30 26 L38 8" stroke="#c9b79c" stroke-width="3" stroke-linecap="round"/></svg>`; }
+// 冰量图标：少冰 1 块、正常 2 块、多冰 3 块（方冰）
+function iceIcon(sh, lv) {
+  if (sh === 'cube' && lv >= 1 && lv <= 3) return `<span class="icecubes n${lv}">${'<img src="a/ice_cube.webp" alt="" draggable="false">'.repeat(lv)}</span>`;
+  if (sh === 'none') return `<svg viewBox="0 0 48 56"><circle cx="24" cy="28" r="15" fill="none" stroke="#c7b8a4" stroke-width="2"/><path d="M13 39 L35 17" stroke="#c7b8a4" stroke-width="2"/></svg>`;
+  return imgTag(ICE[sh].img);
+}
+function glassIcon(k) { const g = GLASSES[k]; if (LOOKS[k]) return drinkSVG({ glass: k, ice: iceFor(k), pours: [], garnish: [] }, { fit: true }); if (g.img) return imgTag('cupicon_' + g.img); return drinkSVG({ glass: k, ice: { shape: 'none', amount: 0 }, pours: [], garnish: [] }, { fit: true }); }
+function garnishIcon(id) {
+  const d = GARNISH[id]; if (d.img) return imgTag(d.img);
+  const t = { cream: 'translate(24 34) scale(1.3)', umbrella: 'translate(34 52) scale(.62)', salt_rim: 'translate(24 30) scale(1)', sugar_rim: 'translate(24 30) scale(1)' }[id];
+  return `<svg viewBox="0 0 48 56"><g transform="${t}">${garnishArt(id)}</g></svg>`;
+}
+function ingIcon(id) { const d = BASES[id] || MIXERS[id]; if (d.img) return imgTag(d.img); if (BASES[id]) return bottleIcon(d.col, d.clear); return (d.drizzle || id === 'honey') ? bowlIcon(d.col) : bottleIcon(d.col, false); }
+function iceText(ice) { const sh = ice.shape; if (!sh || sh === 'none') return '不加冰'; return ICE[sh].name + (sh === 'sphere' ? '' : ' · ' + ICE_LEVELS[ice.amount - 1]); }
+
+// 调饮清单
+function recipeLines(r) {
+  const out = [];
+  out.push({ t: GLASSES[r.glass].name, by: r.glassBy });
+  if (r.ice.shape && r.ice.shape !== 'none') out.push({ t: iceText(r.ice), by: r.ice.by });
+  r.pours.forEach(p => { out.push({ t: ingName(p.id) + ' ×' + p.parts, by: p.partner ? 'partner' : null }); });
+  if (r.pours.some(p => MIXERS[p.id]) && r.pours.length > 1) out.push({ t: r.mix === 'mix' ? '摇匀' : '分层' });
+  r.garnish.forEach(g => out.push({ t: GARNISH[g.id].name, by: g.by }));
+  return out;
+}
+function recipeTypes(r) { return r.pours.map(p => ingName(p.id)).concat(r.garnish.map(g => GARNISH[g.id].name)); }
+
+// ===== 存档 =====
+const SAVE = 'tiaojiu-site-v1';
+function fresh() { return { night: false, fast: false, day: 1, taken: {}, shelf: [], removed: {}, museum: [], seq: 1 }; }
+let D = (() => { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.day) return Object.assign(fresh(), s); } catch (e) { } return fresh(); })();
+// 旧存档里已删掉的材料：清掉，免得画不出来
+function validRecipe(r) { return r && GLASSES[r.glass] && r.pours.every(p => BASES[p.id] || MIXERS[p.id]) && r.garnish.every(g => GARNISH[g.id]) && (!r.ice || r.ice.shape === 'none' || ICE[r.ice.shape]); }
+D.shelf = D.shelf.filter(u => validRecipe(u.recipe)); D.museum = D.museum.filter(m => validRecipe(m.recipe));
+{ const h = new Date().getHours(); D.night = h >= 17 || h < 6; D.fast = false; }
+function save() { try { localStorage.setItem(SAVE, JSON.stringify(D)); } catch (e) { } }
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = Math.random; // App 里改为注入的随机数
+const pick = a => a[Math.floor(rand() * a.length)];
+const clone = o => JSON.parse(JSON.stringify(o));
+const dly = (a, b) => D.fast ? 500 + rand() * 400 : a + rand() * (b - a);
+
+// ===== 场景：素材包的日夜背景，桌沿在图上 49.2% 处 =====
+const BG_TABLE = 415; // 背景铺满 844 高时桌沿的位置
+function sceneSVG(h, counterY) { return `<img class="bgimg" src="a/bg_${D.night ? 'night' : 'day'}.webp" alt="" style="top:${counterY - BG_TABLE}px">`; }
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>',
+  cal: '<svg viewBox="0 0 30 30"><rect x="4" y="6" width="22" height="20" rx="4" fill="none" stroke="#4a3f35" stroke-width="2"/><path d="M4 12h22M10 3v6M20 3v6M9 17h4M9 21h8" stroke="#4a3f35" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+function av(p, cls = '') { return `<span class="av ${cls}" style="background:${p.color}">${esc(p.name[0])}</span>`; }
+
+// ===== 通用 UI =====
+let toastT;
+function toast(t, ms = 2000) { const el = $('#toast'); el.innerHTML = esc(t); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms); }
+function openSheet(html, mount) { const s = $('#sheet'); s.innerHTML = `<div class="bg"></div><div class="pane">${html}</div>`; s.classList.add('on'); $('.bg', s).onclick = closeSheet; mount && mount($('.pane', s)); }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#sheet').innerHTML = ''; }
+let SCREEN = 'home';
+function show(id) { SCREEN = id; $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+function statusTime() { return new Date().toTimeString().slice(0, 5); }
+function statusBar() { return '<div class="status"></div>'; }
+
+// ===== 饮品架数据 =====
+function allItems() {
+  const mine = D.shelf.slice().sort((a, b) => b.at - a.at).map(u => ({ ...u, preset: false, group: analyze(u.recipe).alcoholFree ? 'free' : 'alc' }));
+  const pre = MENU.map(m => ({ ...m, preset: true }));
+  return mine.concat(pre);
+}
+function liveItems() { return allItems().filter(i => !D.removed[i.id]); }
+function itemById(id) { return allItems().find(i => i.id === id); }
+function state(it) {
+  return { ok: true };
+}
+function todayRec() {
+  const pool = MENU.filter(m => !D.removed[m.id] && m.group === (D.night ? 'alc' : 'free'));
+  if (!pool.length) return null;
+  return { ...pool[hashStr('day' + D.day + (D.night ? 'n' : 'd')) % pool.length], preset: true };
+}
+
+// ===== 首页 =====
+function renderHome() {
+  const rec = todayRec(); const st = rec ? state(rec) : { ok: false };
+  const el = $('#home');
+  el.innerHTML = `${statusBar()}<div class="hero"><div class="scene" style="height:470px">${sceneSVG(470, 404)}</div>
+    <div class="topbar"><div class="l"></div><div class="title">调酒小站</div><div class="r"><button class="pill museum" id="hMuseum">收藏<span class="n">${D.museum.length}</span></button></div></div>
+    ${rec ? `<div class="drinkwrap">${drinkSVG(rec.recipe, { coaster: true })}</div>
+    <div class="tag"><div class="s">今日推荐${rec.special ? ' · 限定' : ''}</div><div class="n">${esc(rec.name)}</div>${st.ok ? '' : `<div class="st">${st.label}</div>`}</div>
+    <button class="takebtn" id="hTake" ${st.ok ? '' : 'disabled'}>${st.ok ? '带走这杯 ↗' : st.label}</button>` : ''}
+  </div>
+  <div class="lower">
+    <button class="bench-entry" id="hBench" style="width:100%;text-align:left"><div class="ic">${drinkSVG({ glass: 'martini', ice: { shape: 'none', amount: 0 }, pours: [{ id: 'strawberry', parts: 2 }], garnish: [{ id: 'cherries' }] })}</div><div><div class="k">调 饮 台</div><div class="h">想亲手调一杯？</div><div class="d">选杯子、加冰、倒饮料、放装饰，调一杯自己的。</div></div><div class="arr">↗</div></button>
+    <div class="shelf-head" id="hShelf"><span>饮品架</span><span style="color:var(--quiet)">· 查看全部 ›</span></div>
+    <div class="shelf-mini">${liveItems().slice(0, 3).map(it => { const s = state(it); return `<button class="m" data-id="${it.id}">${drinkSVG(it.recipe, { thumb: true })}${s.ok ? '' : `<span class="badge">${s.label}</span>`}<div>${esc(it.name)}</div></button>`; }).join('')}</div>
+  </div>`;
+  $('#hMuseum').onclick = openMuseum;
+  $('#hBench').onclick = benchEntry;
+  $('#hShelf').onclick = () => openShelf();
+  $$('.shelf-mini .m').forEach(b => b.onclick = () => openDetail(b.dataset.id, 'home'));
+  if (rec) { $('.drinkwrap', el).onclick = () => openDetail(rec.id, 'home'); const tb = $('#hTake'); if (tb) tb.onclick = () => openDetail(rec.id, 'home', true); }
+  document.getElementById('phone').classList.toggle('night', D.night);
+}
+function openMuseum() {
+  openSheet(`<h3>收藏</h3><div class="sub">打包带走的、喝完拍照留念的饮品都在这里。</div>${D.museum.length ? D.museum.slice().reverse().map(m => `<div class="mrow"><div class="p">${drinkSVG(m.recipe, { thumb: true })}</div><div><div class="t">${esc(m.name || '未命名')}${m.photo ? '<span class="sp">拍立得</span>' : ''}</div><div class="d">${esc(m.src)}${m.photo ? ` · ${esc(m.date)}` : ''}</div></div></div>`).join('') : '<div class="empty">还没有饮品</div>'}<div class="row2"><button class="pri" id="mOk">好的</button></div>`, p => $('#mOk', p).onclick = closeSheet);
+}
+
+// ===== 饮品架 =====
+let shelfTab = 'all';
+function openShelf() { renderShelf(); show('shelf'); }
+function renderShelf() {
+  const el = $('#shelf');
+  let items = liveItems();
+  if (shelfTab === 'mine') items = items.filter(i => !i.preset);
+  if (shelfTab === 'pre') items = items.filter(i => i.preset);
+  el.innerHTML = `${statusBar()}<div class="scene" style="height:844px">${sceneSVG(844, BG_TABLE)}</div>
+  <div class="topbar"><div class="l"><button class="iconbtn" id="sBack">${ICON.back}</button></div><div class="title">饮品架</div><div class="r"><button class="pill" id="sRemoved">已下架 ›</button></div></div>
+  <div class="body"><div class="tabs">${[['all', '全部'], ['mine', '亲手作品'], ['pre', '菜单特供']].map(([k, t]) => `<button data-k="${k}" class="${shelfTab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+  ${items.length ? `<div class="grid2">${items.map(it => { const s = state(it); return `<button class="card ${s.ok ? '' : 'dim'}" data-id="${it.id}"><div class="pic">${drinkSVG(it.recipe, { thumb: true })}</div><div class="nm">${esc(it.name)}${it.preset ? '' : '<span class="mine">亲手</span>'}${it.special ? '<span class="sp">限定</span>' : ''}${it.hot ? '<span class="sp hot">热饮</span>' : ''}</div><div class="ing">${recipeTypes(it.recipe).map(esc).join(' · ')}</div>${s.ok ? '' : `<span class="badge">${s.label}</span>`}</button>`; }).join('')}</div>` : '<div class="empty">这里还空着。去调饮台调一杯，完成时勾上「同时摆上饮品架」。</div>'}</div>`;
+  $('#sBack').onclick = () => { renderHome(); show('home'); };
+  $('#sRemoved').onclick = openRemoved;
+  $$('.tabs button', el).forEach(b => b.onclick = () => { shelfTab = b.dataset.k; renderShelf(); });
+  $$('.card', el).forEach(b => b.onclick = () => openDetail(b.dataset.id, 'shelf'));
+}
+function openRemoved() { renderRemoved(); show('removed'); }
+function renderRemoved() {
+  const el = $('#removed');
+  const items = allItems().filter(i => D.removed[i.id]);
+  el.innerHTML = `${statusBar()}<div class="scene" style="height:844px">${sceneSVG(844, BG_TABLE)}</div>
+  <div class="topbar"><div class="l"><button class="iconbtn" id="rBack">${ICON.back}</button></div><div class="title">已下架</div></div>
+  <div class="body"><div class="card" style="padding:6px 14px">${items.length ? items.map(it => { const left = 30 - (D.day - D.removed[it.id]); return `<div class="mrow"><div class="p">${drinkSVG(it.recipe, { thumb: true })}</div><div><div class="t">${esc(it.name)}${it.preset ? '' : '<span class="mine">亲手</span>'}</div><div class="d">${left > 0 ? `还会保留 ${left} 天` : '已过保留期'}</div></div><div class="sp"></div>${left > 0 ? `<button class="ghostbtn" data-id="${it.id}">重新上架</button>` : ''}</div>`; }).join('') : '<div class="empty">没有下架的饮品</div>'}</div></div>`;
+  $('#rBack').onclick = () => { renderShelf(); show('shelf'); };
+  $$('.ghostbtn', el).forEach(b => b.onclick = () => {
+    const id = b.dataset.id; delete D.removed[id];
+    const u = D.shelf.find(x => x.id === id); if (u) u.at = Date.now();
+    save(); toast('已重新上架'); renderRemoved();
+  });
+}
+
+// ===== 详情 =====
+let DET = null;
+let SHELF_Y = 0;
+function openDetail(id, from, autoTake) {
+  const it = itemById(id); if (!it) return;
+  if (from === 'shelf') { const sb = $('#shelf .body'); if (sb && SCREEN === 'shelf') SHELF_Y = sb.scrollTop; }
+  DET = { id, from };
+  const el = $('#detail'); const s = state(it); const a = analyze(it.recipe);
+  el.innerHTML = `${statusBar()}<div class="showcase"><div class="scene" style="height:400px">${sceneSVG(400, 262)}</div>
+    <div class="topbar"><div class="l"><button class="iconbtn" id="dBack">${ICON.back}</button></div><div class="title">${it.preset ? '菜单特供' : '亲手作品'}</div><div class="r"><button class="iconbtn" id="dMore">${ICON.more}</button></div></div>
+    <div class="drinkwrap">${drinkSVG(it.recipe, { coaster: true })}</div></div>
+  <div class="sheetfix" style="top:388px"><div class="scroll">
+    <div class="nameline"><div class="fixed">${esc(it.name)}</div></div>
+    <div class="tags">${it.special ? '<span class="tagc sp2">限定</span>' : ''}${it.hot ? '<span class="tagc hot2">热饮</span>' : ''}${a.tags.map(t => `<span class="tagc">${t}</span>`).join('')}${a.alcoholFree ? '<span class="tagc af">无酒精</span>' : ''}</div>
+    ${it.special ? '<div class="src" style="margin-bottom:4px">限定：只在店里买得到，调饮台上调不出来。</div>' : ''}${it.preset ? `<div class="blurb">${esc(it.blurb)}</div><div class="src">原型：${esc(it.proto)}</div>` : `<div class="src">${esc(it.src)}</div>`}
+    ${listHTML(it.recipe)}
+  </div><div class="dest"><button class="mainbtn" id="dTake" ${s.ok ? '' : 'disabled'}>${s.ok ? '带走这杯' : s.label}</button><button class="ghostbtn" id="dShare">分享给朋友（复制链接）</button></div></div>`;
+  $('#dBack').onclick = () => { if (from === 'shelf') { renderShelf(); show('shelf'); const sb = $('#shelf .body'); if (sb) sb.scrollTop = SHELF_Y; } else { renderHome(); show('home'); } };
+  $('#dMore').onclick = () => openSheet(`<h3>管理这杯</h3><div class="sub">下架后不会出现在饮品架上，梦角也不会再挑到它。在「已下架」里保留 30 天，可以重新上架；过期后清除。</div><div class="row2"><button id="xC">取消</button><button class="warn" id="xOk">下架</button></div>`, p => {
+    $('#xC', p).onclick = closeSheet;
+    $('#xOk', p).onclick = () => { D.removed[id] = D.day; save(); closeSheet(); toast('已下架，30 天内可在「已下架」里恢复'); renderShelf(); show('shelf'); };
+  });
+  $('#dShare').onclick = () => shareLink(it.recipe, it.name, it);
+  $('#dTake').onclick = () => openSheet(`<h3>带走「${esc(it.name)}」</h3>${destHTML({ kind: 'shelf', mode: 'solo' })}`, p => mountDest(p, { kind: 'shelf', item: it, recipe: it.recipe, mode: 'solo', name: it.name }));
+  show('detail');
+  if (autoTake && s.ok) $('#dTake').click();
+}
+function listHTML(r, partner) {
+  return `<div class="list"><div class="h">调饮清单</div>${recipeLines(r).map(l => `<div class="it">${esc(l.t)}${l.by === 'partner' && partner ? av(partner, 'mini-av') : ''}</div>`).join('')}</div>`;
+}
+
+// ===== 去处面板 =====
+function destHTML(ctx) {
+  const opts = [['pack', '打包带走'], ['drink', '现场喝掉']];
+  return `<div class="seg">${opts.map(([k, t], i) => `<button data-k="${k}" class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div><div class="destx"></div><button class="mainbtn">打包带走</button><button class="ghostbtn" id="shareLink">分享给朋友（复制链接）</button><button class="ghostbtn" id="saveImg">保存成图片</button>`;
+}
+function mountDest(root, ctx) {
+  ctx.choice = 'pack'; ctx.to = PARTNERS[0].id; ctx.msg = ''; ctx.shelve = false; ctx.photo = false;
+  const x = $('.destx', root), btn = $('.mainbtn', root);
+  const ctxName = () => ($('#rName') && $('#rName').value.trim()) || ctx.name || (ctx.item && ctx.item.name) || '';
+  const ctxRecipe = () => ctx.cups ? ctx.cups[0].recipe : ctx.recipe;
+  const sv = $('#saveImg', root); if (sv) sv.onclick = () => savePNG(ctxRecipe(), ctxName());
+  const sl = $('#shareLink', root); if (sl) sl.onclick = () => shareLink(ctxRecipe(), ctxName(), ctx.item);
+  const paint = () => {
+    $$('.seg button', root).forEach(b => b.classList.toggle('on', b.dataset.k === ctx.choice));
+    let h = '';
+    if (ctx.choice === 'pack') h = `<div class="hint">装进纸袋带回去，放进收藏${ctx.mode === 'together' ? '，来源写「你和 ta 一起调的」' : ''}。</div>`;
+    if (ctx.choice === 'gift') h = `<div class="who">${PARTNERS.map(p => `<button class="whoc ${ctx.to === p.id ? 'on' : ''}" data-p="${p.id}">${av(p)}${esc(p.name)}</button>`).join('')}</div><textarea class="msg" maxlength="30" placeholder="写一句留言（可不写，最多 30 字）">${esc(ctx.msg)}</textarea>`;
+    if (ctx.choice === 'drink') h = `<div class="hint">在店里喝掉${ctx.mode === 'together' ? '，喝之前和 ta 干杯' : ''}。${ctx.photo ? '喝完拍一张拍立得，放进收藏。' : '不进收藏。'}</div><button class="check photo ${ctx.photo ? 'on' : ''}"><span class="bx"></span>喝完拍张照留念</button>`;
+    if (ctx.kind === 'made') h += `<button class="check ${ctx.shelve ? 'on' : ''}"><span class="bx"></span>同时摆上饮品架</button>`;
+    x.innerHTML = h;
+    btn.textContent = { pack: '打包带走', gift: '送给 ta', drink: ctx.photo ? (ctx.mode === 'together' ? '干杯，喝掉并拍照' : '喝掉并拍照') : (ctx.mode === 'together' ? '干杯，喝掉' : '现场喝掉') }[ctx.choice];
+    $$('.whoc', x).forEach(b => b.onclick = () => { ctx.to = b.dataset.p; paint(); });
+    const m = $('.msg', x); if (m) m.oninput = () => ctx.msg = m.value.trim();
+    const c = $('.check:not(.photo)', x); if (c) c.onclick = () => { ctx.shelve = !ctx.shelve; paint(); };
+    const ph = $('.check.photo', x); if (ph) ph.onclick = () => { ctx.photo = !ctx.photo; paint(); };
+  };
+  $$('.seg button', root).forEach(b => b.onclick = () => { ctx.choice = b.dataset.k; paint(); });
+  btn.onclick = () => {
+    if (ctx.kind === 'made') {
+      ctx.name = ($('#rName') && $('#rName').value.trim()) || '';
+      if (ctx.cups) { ctx.cups.forEach((c, i) => { if (!c.bought) c.name = (($(i ? '#rName2' : '#rName') || {}).value || '').trim(); }); ctx.name = ctx.cups[0].name; }
+      const need = ctx.choice !== 'drink' || ctx.shelve || ctx.photo;
+      const miss = ctx.cups ? ctx.cups.findIndex(c => !c.name) : (ctx.name ? -1 : 0);
+      if (need && miss >= 0) { const n = $(miss ? '#rName2' : '#rName'); n && n.classList.add('err'); n && n.focus(); toast(ctx.cups ? '两杯都先起个名字吧' : '先给它起个名字吧'); return; }
+    }
+    finish(ctx);
+  };
+  paint();
+}
+
+// ===== 完成 =====
+function finish(ctx) {
+  closeSheet();
+  const r = ctx.recipe; const partner = ctx.partner;
+  const list = ctx.cups ? ctx.cups.map(c => ({ recipe: c.recipe, name: c.name, who: c.label, bought: c.bought })) : [{ recipe: ctx.recipe, name: ctx.name }];
+  list.forEach(c => { if (c.bought) D.taken[c.bought.id] = D.day; });
+  if (ctx.kind === 'shelf') D.taken[ctx.item.id] = D.day;
+  if (ctx.kind === 'made' && ctx.shelve) list.filter(c => !c.bought).forEach(c => D.shelf.push({ id: 'u' + (D.seq++), name: c.name, recipe: clone(c.recipe), at: Date.now(), src: ctx.mode === 'together' ? `你和 ${partner.name} 一起调的` : '自己调的' }));
+  const srcText = ctx.kind === 'shelf' ? (ctx.item.preset ? '菜单特供' : '饮品架上的亲手作品') : ctx.mode === 'together' ? `你和 ${partner.name} 一起调的` : '自己调的';
+  save();
+  const after = () => {
+    if (ctx.mode === 'together') toast(`聊天里多了一张「你们一起调的饮品」卡片（${ctx.choice === 'pack' ? '已收进收藏' : '一起喝掉了'}）`, 3200);
+    else if (ctx.kind === 'made' && ctx.shelve) toast('已摆上饮品架');
+    B = null; renderHome(); show('home');
+  };
+  if (ctx.choice === 'pack') {
+    packAnim(r, ctx.name, () => { list.forEach(c => D.museum.push({ name: c.name, recipe: clone(c.recipe), src: c.bought ? `菜单特供 · 一起买的 · 给${c.who}` : c.who ? `${srcText} · 给${c.who}` : srcText })); save(); $('#hMuseum') && renderHome(); toast('放进收藏了'); setTimeout(after, ctx.mode === 'together' ? 1200 : 0); });
+  } else if (ctx.choice === 'gift') {
+    const p = PARTNERS.find(x => x.id === ctx.to);
+    openSheet(`<h3>聊天预览 · ${esc(p.name)}</h3><div class="sub">饮品卡算你发出的一条消息，${esc(p.name)} 会按自己的回复设置回应。</div>
+      <div class="chatcard"><div class="cp">${drinkSVG(r, { thumb: true })}</div><div class="ci"><div class="cl">送你一杯饮品</div><div class="cn">${esc(ctx.name)}</div>${ctx.msg ? `<div class="cm">${esc(ctx.msg)}</div>` : ''}<div class="cs">已送达</div></div></div>
+      <div class="hint" style="text-align:center;margin-top:14px">3–5 小时后状态变成「ta 已收到并收藏」，饮品进收藏（来源「${esc(p.name)}收藏了」）；ta 也可能把它喝掉，拍一张放进去（来源「${esc(p.name)}喝了」）。demo 里不等。</div>
+      <div class="row2"><button class="pri" id="gOk">好的</button></div>`, pn => $('#gOk', pn).onclick = () => { closeSheet(); after(); });
+  } else {
+    drinkAnim(list, ctx.mode === 'together' ? partner : null, () => { if (ctx.photo) { const run = i => i >= list.length ? after() : polaroid({ ...ctx, recipe: list[i].recipe, name: list[i].name, who: list[i].who }, partner, () => run(i + 1)); run(0); } else after(); });
+  }
+}
+
+// 喝掉并拍照：固定模板的拍立得（杯子 + 名字 + 日期），进收藏
+function polaroid(ctx, partner, done) {
+  const r = ctx.recipe, d = new Date(), date = `${d.getMonth() + 1}月${d.getDate()}日`;
+  const src = ctx.mode === 'together' ? `你和 ${partner.name} 一起喝的${ctx.who ? `，给${ctx.who}` : ''}，拍了张照` : '现场喝掉，拍了张照';
+  D.museum.push({ name: ctx.name, recipe: clone(r), src, photo: 1, date }); save();
+  openSheet(`<h3>拍好了</h3><div class="sub">喝完拍的一张，已经放进收藏。</div><div class="polaroid"><div class="pp">${drinkSVG(r, { thumb: true })}</div><div class="pn">${esc(ctx.name)}</div><div class="pd">${date}</div></div><div class="row2"><button class="pri" id="pOk">好的</button></div>`, p => $('#pOk', p).onclick = () => { closeSheet(); done(); });
+}
+// ===== 动画 =====
+function fx(html) { const f = $('#fx'); f.innerHTML = html; f.classList.add('on'); return f; }
+function fxOff() { const f = $('#fx'); f.classList.remove('on'); f.innerHTML = ''; }
+function anim(dur, step, done) { const t0 = performance.now(); const fr = now => { const t = Math.min(1, (now - t0) / dur); step(t); if (t < 1) requestAnimationFrame(fr); else done && done(); }; requestAnimationFrame(fr); }
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+// ===== 动效接口（干杯、喝掉）=====
+// 动效是一个独立的 html（放在 a/ 下）。把路径填进 ANIM 就启用；没填就只弹一句文字说明。打包带走不做动效。
+// 约定见「动效接口说明.md」：页面加载后收到 {type:'anim-init', kind, info}，播完向外发 {type:'anim-done'}。
+const ANIM = { drink: '', cheers: '' };   // 例：drink: 'a/anim_drink.html', cheers: 'a/anim_cheers.html'
+function cupInfo(c) {
+  const r = c.recipe, bands = famBands(r), tot = bands.reduce((x, y) => x + y.parts, 0) || 1;
+  return {
+    name: c.name || '', who: c.who || '', glass: r.glass, glassName: GLASSES[r.glass] ? GLASSES[r.glass].name : '', ice: r.ice || { shape: 'none', amount: 0 },
+    pours: r.pours.map(p => ({ id: p.id, name: ingName(p.id), parts: p.parts })), garnish: r.garnish.map(g => GARNISH[g.id] ? GARNISH[g.id].name : g.id),
+    layers: bands.map(x => ({ color: FAM_COL[x.fam] || '#f3efe6', fraction: +(x.parts / tot).toFixed(3) })),   // 从杯底到液面
+  };
+}
+function playAnim(kind, info, done) {
+  const url = ANIM[kind];
+  if (!url || RM) {   // 没有动效：一句文字说明
+    if (kind === 'cheers') { partnerSay(LINES.cheers[0]); toast(`你和 ${info.partner.name} 碰了一下杯，干杯！喝完啦`, 2400); } else toast('喝完啦', 1800);
+    setTimeout(done, 700); return;
+  }
+  let ended = false;
+  const f = fx(`<iframe class="animf" src="${url}"></iframe><button class="animskip">跳过</button>`);
+  const iframe = $('iframe', f);
+  const onMsg = e => { if (e.source === iframe.contentWindow && e.data && e.data.type === 'anim-done') end(); };
+  const tm = setTimeout(() => end(), 15000);
+  function end() { if (ended) return; ended = true; window.removeEventListener('message', onMsg); clearTimeout(tm); fxOff(); if (kind === 'cheers') partnerSay(LINES.cheers[0]); done(); }
+  window.addEventListener('message', onMsg);
+  iframe.onload = () => iframe.contentWindow.postMessage({ type: 'anim-init', kind, info }, '*');
+  $('.animskip', f).onclick = end;
+}
+function drinkAnim(list, partner, done) {
+  if (partner) playAnim('cheers', { partner: { name: partner.name, color: partner.color }, cups: list.map(cupInfo) }, done);
+  else playAnim('drink', { cup: cupInfo(list[0]) }, done);
+}
+function packAnim(r, name, done) { done(); }
+
+// ===== 调饮台 =====
+let B = null; // 当前这一杯
+function benchEntry() { startBench('solo'); }
+function invite() {
+  let sel = PARTNERS[0].id;
+  const paint = p => { $$('.whoc', p).forEach(b => b.classList.toggle('on', b.dataset.p === sel)); };
+  openSheet(`<h3>邀谁一起？</h3><div class="sub">只能选一位梦角。邀请卡发到单聊，ta 只有「去」和「不去」。</div><div class="who">${PARTNERS.map(p => `<button class="whoc" data-p="${p.id}">${av(p)}${esc(p.name)}</button>`).join('')}</div><div class="row2"><button class="pri" id="iGo">发出邀请</button></div>`, p => {
+    paint(p); $$('.whoc', p).forEach(b => b.onclick = () => { sel = b.dataset.p; paint(p); });
+    $('#iGo', p).onclick = () => {
+      const pt = PARTNERS.find(x => x.id === sel);
+      toast(`${pt.name} 答应了！（demo 里直接答应）`);
+      openSheet(`<h3>这次想怎么来？</h3><div class="sub">可以直接买菜单上的，也可以自己调。</div><div class="row2"><button id="mBuy">买菜单上的</button><button class="pri" id="mDiy">自己调</button></div>`, q => {
+        $('#mBuy', q).onclick = () => { closeSheet(); startTogetherBuy(pt); };
+        $('#mDiy', q).onclick = () => askWhoFirst(pt);
+      });
+    };
+  });
+}
+function askWhoFirst(pt) {
+  openSheet(`<h3>谁先来？</h3><div class="sub">选「ta 先」的话，ta 会先替你挑好杯子。</div><div class="row2"><button id="fMe">我先</button><button class="pri" id="fTa">ta 先</button></div>`, q => {
+    $('#fMe', q).onclick = () => { closeSheet(); startBench('together', pt, false); };
+    $('#fTa', q).onclick = () => { closeSheet(); startBench('together', pt, true); };
+  });
+}
+// 一起去买：先挑菜单上的一杯，再问给谁、第二杯怎么来
+function startTogetherBuy(pt) {
+  B = { mode: 'together', partner: pt, step: 0, r: newCup(), P: newP(), baseTab: 'free', dragging: false };
+  buyPicker([], '挑一杯', entry => { B.first = entry; askFirstCup(); });
+}
+function buyPicker(excl, title, onPick) {
+  const items = MENU.filter(m => !D.removed[m.id] && !excl.includes(m.id)).map(m => ({ ...m, preset: true }));
+  openSheet(`<h3>${title}</h3><div class="sub">菜单上的每一款每天可以买一次，一次最多两杯。</div><div class="grid2">${items.map(it => { const st = state(it); return `<button class="card ${st.ok ? '' : 'dim'}" data-id="${it.id}"><div class="pic">${drinkSVG(it.recipe, { thumb: true })}</div><div class="nm">${esc(it.name)}${it.special ? '<span class="sp">限定</span>' : ''}</div>${st.ok ? '' : `<span class="badge">${st.label}</span>`}</button>`; }).join('')}</div>`, p => $$('.card', p).forEach(b => b.onclick = () => {
+    const it = items.find(x => x.id === b.dataset.id), st = state(it); if (!st.ok) { toast(st.label); return; }
+    closeSheet(); onPick({ recipe: clone(it.recipe), bought: { id: it.id, name: it.name } });
+  }));
+}
+function newCup() { return { glass: null, ice: { shape: 'none', amount: 0 }, pours: [], garnish: [] }; }
+function newP() { return { asked: new Set(), count: 0, needUser: false, timer: null, busy: false, deferred: false, nego: null, line: null, lineT: null }; }
+function startBench(mode, partner, taFirst) {
+  B = { mode, partner, step: 0, r: newCup(), P: newP(), baseTab: 'free', dragging: false };
+  show('bench'); renderBench();
+  if (mode === 'together') {
+    partnerSay(pick(D.night ? LINES.greetNight : LINES.greetDay));
+    if (taFirst) {
+      B.P.busy = true; renderBench();
+      setTimeout(() => { if (B) partnerThinking(); }, 900);
+      setTimeout(() => { if (!B) return; setGlass(pick(GLASS_ORDER), 'partner'); partnerSay(LINES.first[0]); B.P.busy = false; B.P.needUser = true; B.step = 1; renderBench(); }, 900 + dly(1500, 2500));
+    } else enterStep();
+  }
+}
+const STEPS = ['杯子', '冰块', '基底', '果汁', '装饰'];
+const STEP_TITLE = ['挑一只喜欢的杯子', '加一点清凉', '选择饮品基底', '加入喜欢的果汁', '最后一点小心意'];
+const STEP_HINT = ['', '冰块从杯底堆起，倒饮料时会漫过它们', '最多 5 份、三种；也可以不加基底做纯果汁；再点一次就取消', '倒到杯满为止，也可以不加；再点一次就取消', '点击添加，拖动调整位置，拖出杯子就是拿掉'];
+
+function renderBench() {
+  if (!B) return;
+  const el = $('#bench'); const r = B.r; const P = B.P;
+  const T = totals(r); const cap = r.glass ? GLASSES[r.glass].cap : 0;
+  // 和菜单上某杯完全一样（杯子、冰、材料、装饰都对上）时，就在调饮台上换成那杯的手绘图：淡入，并提示调出了哪一杯
+  const hit = USE_PAINTED && r.glass && !LOOKS[r.glass] ? matchPreset(r) : null;
+  const curLook = r.glass && LOOKS[r.glass] ? lookFor(r) : null;
+  let stageDrink = r.glass ? drinkSVG(r, { stage: true, drag: B.step === 4 && !P.busy, noMatch: true, prevLook: B.look && B.look !== curLook && B.lookGlass === r.glass ? B.look : null }) : '';
+  B.look = curLook; B.lookGlass = r.glass;
+  if (hit) {
+    const pic = `<div class="xf${hit !== B.hit ? ' xf-in' : ''}">${picSVG(hit, { glass: r.glass })}</div>`;
+    stageDrink = hit !== B.hit ? `<div class="xf xf-out">${stageDrink}</div>${pic}` : pic;
+    if (hit !== B.hit) setTimeout(() => toast(`调出了菜单上的「${MENU.find(m => m.id === hit).name}」`, 2600), 350);
+  }
+  B.hit = hit;
+  let ghost = '';
+  if (P.nego && P.nego.cand) { const rr = applyCand(clone(r), P.nego.cand, true); ghost = `<div class="ghost-layer">${drinkSVG(rr, { stage: true })}</div>`; }
+  const amount = (B.step === 2 || B.step === 3) && r.glass ? `<span class="amt">${T.all}/${cap} 份</span>` : '';
+  const mixSeg = false ? `<div class="mixseg"><button data-mix="layer" class="${r.mix !== 'mix' ? 'on' : ''}">分层</button><button data-mix="mix" class="${r.mix === 'mix' ? 'on' : ''}">摇匀</button></div>` : '';
+  const keepY = (el.querySelector('.opts') || {}).scrollTop || 0, keepStep = el.dataset.step;
+  el.innerHTML = `${statusBar()}<div class="stage"><div class="scene" style="height:480px">${sceneSVG(480, 412)}</div>
+    <div class="topbar"><div class="l"><button class="iconbtn" id="bBack">${ICON.back}</button></div><div class="title">饮品店</div>
+      <div class="r">${B.mode === 'together' ? `<button class="letme" id="bLet">${av(B.partner)}让 ta 来选</button>` : ''}</div></div>
+    <div class="helper">${B && B.pending ? `第二杯 · 给${B.secondFor === 'ta' ? esc(B.partner.name) : '自己'}` : '调一杯，送给心里的人'}</div>
+    <div class="prog">${STEPS.map((t, i) => `<div class="pn ${i === B.step ? 'on' : i < B.step ? 'done' : ''}"><i></i><span>${t}</span></div>`).join('')}</div>
+    ${B.mode === 'together' ? `<div class="partner">${av(B.partner)}<div id="pBubble">${P.line ? `<div class="bubble">${P.line}</div>` : ''}</div></div>` : ''}
+    <div class="glasswrap" id="gw">${stageDrink}${ghost}</div>
+    ${r.glass ? '' : '<div class="placeholder">先挑一只杯子</div>'}
+  </div>
+  <div class="drawer"><div class="dh"><div class="s">${STEP_TITLE[B.step]}${amount}</div><div class="dhr">${mixSeg}<button class="reset" id="bReset">重调</button></div></div>
+    ${STEP_HINT[B.step] ? `<div class="dx">${STEP_HINT[B.step]}</div>` : ''}
+    <div class="opts">${optsHTML()}</div>
+    <div class="df">${B.step > 0 ? '<button class="prev" id="bPrev">上一步</button>' : ''}<button class="next" id="bNext" ${canNext() ? '' : 'disabled'}>${B.step === 4 ? '完成饮品' : '下一步'}</button></div>
+    ${P.nego ? negoHTML() : ''}
+  </div>`;
+  { const o = el.querySelector('.opts'); if (o && keepStep === String(B.step)) o.scrollTop = keepY; el.dataset.step = B.step; }
+  wireBench();
+  if (P.nego) negoWire();
+}
+function canNext() { const r = B.r; if (B.step === 0) return !!r.glass; if (B.step === 2) return totals(r).base > 0 || !!B.noBase; return true; }
+function cnt(id) { const p = B.r.pours.find(x => x.id === id); return p ? p.parts : 0; }
+const PH = '<span class="ph">占位</span>';
+function pourCard(id) {
+  const d = BASES[id] || MIXERS[id]; const c = cnt(id); const lock = BASES[id] && d.group === 'alc' && false; const off = !lock && !c && !pourOK(id); const pp = (B.r.pours.find(x => x.id === id) || {}).partner;
+  return `<div class="op ${c ? 'sel' : ''} ${lock || off ? 'lock' : ''}" data-pour="${id}"><div class="ic">${ingIcon(id)}</div><div class="nm">${d.name}</div>${d.ph ? PH : ''}${c ? `<span class="ck ${pp ? 'p' : ''}">${pp ? esc(B.partner.name[0]) : '✓'}</span><div class="mini"><button data-m="${id}">−</button><b>${c}</b><button data-p="${id}">+</button></div>` : ''}${lock ? '<span class="lk">17:00</span>' : ''}</div>`;
+}
+function optsHTML() {
+  const r = B.r;
+  if (B.step === 0) return `<div class="og c3">${GLASS_ORDER.map(k => `<button class="op ${r.glass === k ? 'sel' : ''}" data-g="${k}"><div class="ic big">${glassIcon(k)}</div><div class="nm">${GLASSES[k].name}</div>${GLASSES[k].ph ? PH : ''}${r.glass === k ? '<span class="ck">✓</span>' : ''}</button>`).join('')}</div>`;
+  if (B.step === 1) {
+    const g = GLASSES[r.glass];
+    if (g.ice === 'none') return `<div class="note">${g.name}不加冰，直接下一步就好</div>`;
+    const def = ICE_BY_GLASS[r.glass]; if (!def) return `<div class="note">${g.name}不加冰，直接下一步就好</div>`;
+    const sh = r.ice.shape, opts = def.shape === 'sphere' ? [[0, '不加冰'], [1, '一颗球冰']] : [[0, '不加冰'], [1, '少冰'], [2, '正常'], [3, '多冰']];
+    const cur = sh === 'none' ? 0 : r.ice.amount;
+    return `<div class="og c${opts.length}">${opts.map(([lv, t]) => `<button class="op ${cur === lv ? 'sel' : ''}" data-lv="${lv}"><div class="ic">${lv ? iceIcon(def.shape, lv) : '<span style="font-size:22px;opacity:.5">∅</span>'}</div><div class="nm">${t}</div>${cur === lv ? '<span class="ck">✓</span>' : ''}</button>`).join('')}</div>`;
+  }
+  if (B.step === 2) {
+    const tab = B.baseTab;
+    return `<div class="seg2 tabs2"><button data-tab="free" class="${tab === 'free' ? 'on' : ''}">无酒精</button><button data-tab="alc" class="${tab === 'alc' ? 'on' : ''}">基酒</button></div>
+      <div class="og c3"><div class="op ${totals(r).base === 0 && B.noBase ? 'sel' : ''}" data-nobase="1"><div class="ic"><span style="font-size:22px;opacity:.5;align-self:center">∅</span></div><div class="nm">不加基底</div>${totals(r).base === 0 && B.noBase ? '<span class="ck">✓</span>' : ''}</div>${BASE_ORDER.filter(k => BASES[k].group === tab).map(pourCard).join('')}</div>`;
+  }
+  if (B.step === 3) return `<div class="og c4">${MIXER_ORDER.map(pourCard).join('')}</div>`;
+  return `<div class="og c4">${GARNISH_ORDER.map(id => { const gm = B.r.garnish.find(g => g.id === id); return `<button class="op ${gm ? 'sel' : ''}" data-gar="${id}"><div class="ic">${garnishIcon(id)}</div><div class="nm">${GARNISH[id].name}</div>${GARNISH[id].ph ? PH : ''}${gm ? `<span class="ck ${gm.by === 'partner' ? 'p' : ''}">${gm.by === 'partner' ? esc(B.partner.name[0]) : '✓'}</span>` : ''}</button>`; }).join('')}</div>`;
+}
+function wireBench() {
+  const el = $('#bench'); const locked = () => B.P.busy;
+  $('#bBack').onclick = () => openSheet(`<h3>先不调了？</h3><div class="sub">这杯还没调完，离开就不要了。</div><div class="row2"><button id="lC">继续调</button><button class="warn" id="lOk">离开</button></div>`, p => { $('#lC', p).onclick = closeSheet; $('#lOk', p).onclick = () => { closeSheet(); stopPartner(); B = null; renderHome(); show('home'); }; });
+  const lb = $('#bLet'); if (lb) lb.onclick = () => { if (!locked()) letTaPick(); };
+  $('#bReset').onclick = () => { if (locked()) return; B.noBase = false; openSheet(`<h3>重调这一杯？</h3><div class="sub">会全部倒掉，回到第 1 步。</div><div class="row2"><button id="zC">取消</button><button class="warn" id="zOk">重调</button></div>`, p => { $('#zC', p).onclick = closeSheet; $('#zOk', p).onclick = () => { closeSheet(); B.r = newCup(); B.step = 0; const keep = B.P; stopPartner(); B.P = newP(); B.P.line = keep.line; renderBench(); enterStep(); }; }); };
+  // 杯子 → 冰块 → 基底 → 果汁 → 装饰
+  const pv = $('#bPrev'); if (pv) pv.onclick = () => { if (locked()) return; B.step = B.step - 1; renderBench(); enterStep(); };
+  $('#bNext').onclick = () => { if (locked() || !canNext()) return; if (B.step === 4) return toResult(); B.step = B.step + 1; renderBench(); enterStep(); };
+  $$('[data-g]', el).forEach(b => b.onclick = () => { if (locked()) return; setGlass(b.dataset.g, 'user'); renderBench(); userAction(); });
+  $$('[data-ice]', el).forEach(b => b.onclick = () => {
+    if (locked()) return; const s = b.dataset.ice; const g = GLASSES[B.r.glass];
+    if (s === 'sphere' && !g.sphere) return toast('球冰只有圆肚杯、古典杯能放');
+    const cur = B.r.ice; B.r.ice = { shape: s, amount: s === 'sphere' ? 1 : (cur.shape !== 'none' && cur.shape !== 'sphere' ? cur.amount : 2) }; renderBench(); userAction();
+  });
+  $$('[data-lv]', el).forEach(b => b.onclick = () => {
+    if (locked()) return; const lv = +b.dataset.lv;
+    if (!lv) B.r.ice = { shape: 'none', amount: 0 };
+    else B.r.ice = { shape: (ICE_BY_GLASS[B.r.glass] || { shape: 'cube' }).shape, amount: lv };
+    renderBench(); userAction();
+  });
+  $$('[data-tab]', el).forEach(b => b.onclick = () => { B.baseTab = b.dataset.tab; renderBench(); });
+  $$('[data-mix]', el).forEach(b => b.onclick = () => { if (locked()) return; const m = b.dataset.mix; if ((B.r.mix === 'mix') === (m === 'mix')) return; if (m === 'mix') B.r.mix = 'mix'; else delete B.r.mix; renderBench(); userAction(); });
+  // 点没选的：加 1 份；点已选中的：整样取消；−/+ 调份数
+  $$('[data-nobase]', el).forEach(b => b.onclick = () => { if (locked()) return; B.r.pours = B.r.pours.filter(p => !BASES[p.id]); B.noBase = true; renderBench(); userAction(); });
+  $$('[data-pour]', el).forEach(b => b.onclick = e => {
+    if (locked()) return; const id = b.dataset.pour;
+    if (e.target.closest('[data-m]')) { changeParts(id, -1); }
+    else if (e.target.closest('[data-p]')) { if (!addPour(id, 'user')) return; }
+    else if (cnt(id)) { B.r.pours = B.r.pours.filter(p => p.id !== id); }
+    else if (!addPour(id, 'user')) return;
+    renderBench(); userAction();
+  });
+  $$('[data-gar]', el).forEach(b => b.onclick = () => { if (locked()) return; toggleGarnish(b.dataset.gar); renderBench(); userAction(); });
+  const svg = $('#gw > svg');
+  if (svg && B.step === 4) $$('.gar.drag', svg).forEach(gel => {
+    gel.onpointerdown = e => {
+      if (locked()) return; e.preventDefault(); e.stopPropagation(); gel.setPointerCapture(e.pointerId); B.dragging = true;
+      const gi = +gel.dataset.gi; const gm = B.r.garnish[gi];
+      const toSvg = ev => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+      const st = toSvg(e); const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(gel.getAttribute('transform')); const ox = +m[1], oy = +m[2];
+      let nx = ox, ny = oy; const out = () => nx < -10 || nx > 210 || ny < -30 || ny > 270;
+      gel.onpointermove = ev => { const p = toSvg(ev); nx = ox + p.x - st.x; ny = oy + p.y - st.y; gel.setAttribute('transform', `translate(${nx} ${ny})`); gel.style.opacity = out() ? .35 : 1; };
+      gel.onpointerup = gel.onpointercancel = () => {
+        gel.onpointermove = null; B.dragging = false;
+        if (out()) { B.r.garnish.splice(gi, 1); toast('拿掉了'); } else { gm.x = nx; gm.y = ny; }
+        renderBench(); userAction();
+      };
+    };
+  });
+}
+
+// ===== 配方操作 =====
+function setGlass(k, by) {
+  const r = B.r; const old = r.glass; r.glass = k; const g = GLASSES[k];
+  const msg = [];
+  r.ice = iceFor(k);
+  // 换到有手绘图的杯子：刚才的搭配在这只杯子里画不出来，就整杯倒掉重来
+  if (false) { r.pours = []; msg.push('这只杯子调不了刚才的搭配，先倒掉了'); }
+  let over = totals(r).all - g.cap;
+  if (over > 0) { msg.push('杯子小了，倒掉了一些'); for (let i = r.pours.length - 1; i >= 0 && over > 0; i--) { const take = Math.min(over, r.pours[i].parts); r.pours[i].parts -= take; over -= take; if (r.pours[i].partner) r.pours[i].partner = Math.min(r.pours[i].partner, r.pours[i].parts); } r.pours = r.pours.filter(p => p.parts > 0); }
+  if (old !== k) r.garnish.forEach(gm => { delete gm.x; delete gm.y; });
+  r.glassBy = by === 'partner' ? 'partner' : null;
+  if (msg.length && by === 'user') toast(msg.join('；'));
+}
+// 基底上限 5 份：菜单上的 16 杯（薄荷 朗姆2+气泡水3、生椰 椰乳3+咖啡2 等）都要能在 DIY 里原样调出来
+const BASE_MAX = 5;
+function canPour(id, quiet) {
+  const r = B.r; const T = totals(r); const cap = GLASSES[r.glass].cap; const b = BASES[id];
+  if (b) {
+    if (b.group === 'alc' && false) { quiet || toast('基酒 17:00 以后开放'); return false; }
+    if (T.base >= BASE_MAX) { quiet || toast('基底最多 5 份，点已选的可以取消'); return false; }
+    if (!T.baseKinds.has(id) && T.baseKinds.size >= 3) { quiet || toast('基底最多混三种，点已选的可以取消'); return false; }
+  }
+  if (T.all >= cap) { quiet || toast('满啦，点已选的可以取消'); return false; }
+  if (!pourOK(id)) { quiet || toast('这个搭配在这只杯子里调不了，换一样试试'); return false; }
+  return true;
+}
+function pourOK(id) {
+  return true;   // 一层层叠的画法什么搭配都能画，不再置灰
+  const r = B.r; if (!LOOKS[r.glass]) return true;
+  const t = clone(r); const p = t.pours.find(x => x.id === id); if (p) p.parts++; else t.pours.push({ id, parts: 1 });
+  return lookReachable(t);
+}
+function addPour(id, by) {
+  if (!canPour(id, by !== 'user')) return false;
+  if (BASES[id] && B) B.noBase = false;
+  let p = B.r.pours.find(x => x.id === id); if (!p) { p = { id, parts: 0 }; B.r.pours.push(p); }
+  p.parts++; if (by === 'partner') p.partner = (p.partner || 0) + 1;
+  return true;
+}
+function changeParts(id, d) {
+  const p = B.r.pours.find(x => x.id === id); if (!p) return;
+  p.parts += d; if (p.partner) p.partner = Math.min(p.partner, p.parts);
+  if (p.parts <= 0) B.r.pours = B.r.pours.filter(x => x !== p);
+}
+function toggleGarnish(id, by = 'user') {
+  const r = B.r; const i = r.garnish.findIndex(g => g.id === id);
+  if (i >= 0) { r.garnish.splice(i, 1); return true; }
+  const other = id === 'salt_rim' ? 'sugar_rim' : id === 'sugar_rim' ? 'salt_rim' : null;
+  const oi = other ? r.garnish.findIndex(g => g.id === other) : -1;
+  if (oi >= 0) { r.garnish.splice(oi, 1); by === 'user' && toast('盐边和糖边只能二选一'); }
+  if (r.garnish.length >= 3) { by === 'user' && toast('最多放 3 个，点已选的可以取消'); return false; }
+  r.garnish.push(by === 'partner' ? { id, by: 'partner' } : { id });
+  return true;
+}
+
+// ===== 梦角「让我来选」=====
+function partnerSay(t, ms = 3200) { if (!B || !B.partner) return; B.P.line = esc(t); clearTimeout(B.P.lineT); paintBubble(); if (ms) B.P.lineT = setTimeout(() => { if (B) { B.P.line = null; paintBubble(); } }, ms); }
+function partnerThinking() { if (!B) return; B.P.line = '<span class="typing"><span></span><span></span><span></span></span>'; clearTimeout(B.P.lineT); paintBubble(); }
+function paintBubble() { const b = $('#pBubble'); if (b && B) b.innerHTML = B.P.line ? `<div class="bubble">${B.P.line}</div>` : ''; }
+function stopPartner() { if (!B) return; clearTimeout(B.P.timer); clearTimeout(B.P.lineT); B.P.timer = null; }
+// 某一步现在能不能挑
+function candidates(step, r) {
+  const g = r.glass && GLASSES[r.glass];
+  if (step === 0) return GLASS_ORDER.filter(k => k !== r.glass).map(k => ({ step, glass: k, key: k }));
+  if (step === 1) {
+    if (!g || g.ice === 'none') return [];
+    const out = [{ step, shape: 'none', amount: 0, key: 'none' }];
+    const def = ICE_BY_GLASS[r.glass]; if (def) for (let a = 1; a <= (def.max || ICE[def.shape].max); a++) out.push({ step, shape: def.shape, amount: a, key: def.shape + a });
+    return out.filter(c => !(c.shape === r.ice.shape && c.amount === r.ice.amount));
+  }
+  if (step === 2) { const T = totals(r); if (!g || T.base >= BASE_MAX || T.all >= g.cap) return []; return BASE_ORDER.filter(id => (BASES[id].group === 'free' || true) && (T.baseKinds.has(id) || T.baseKinds.size < 2)).map(id => ({ step, pour: id, key: id })); }
+  if (step === 3) { const T = totals(r); if (!g || T.all >= g.cap) return []; return MIXER_ORDER.map(id => ({ step, pour: id, key: id })); }
+  if (step === 4) { if (r.garnish.length >= 3) return []; const have = new Set(r.garnish.map(x => x.id)); return GARNISH_ORDER.filter(id => !have.has(id) && !(id === 'salt_rim' && have.has('sugar_rim')) && !(id === 'sugar_rim' && have.has('salt_rim'))).map(id => ({ step, gar: id, key: id })); }
+  return [];
+}
+function candLabel(c) {
+  if (c.glass) return { t: GLASSES[c.glass].name, ic: glassIcon(c.glass) };
+  if (c.shape) return { t: iceText(c), ic: iceIcon(c.shape) };
+  if (c.pour) return { t: ingName(c.pour) + ' ×1', ic: ingIcon(c.pour) };
+  return { t: GARNISH[c.gar].name, ic: garnishIcon(c.gar) };
+}
+function applyCand(r, c, preview) {
+  const saveB = B.r; B.r = r;
+  if (c.glass) { r.glass = c.glass; if (!preview) setGlass(c.glass, 'partner'); else { r.garnish.forEach(gm => { delete gm.x; delete gm.y; }); } }
+  else if (c.shape) r.ice = { shape: c.shape, amount: c.amount, by: 'partner' };
+  else if (c.pour) addPour(c.pour, 'partner');
+  else if (c.gar) toggleGarnish(c.gar, 'partner');
+  B.r = saveB; return r;
+}
+function askable() { return candidates(B.step, B.r).length > 0; }
+function judge() {
+  if (!B || B.mode !== 'together') return;
+  const P = B.P; clearTimeout(P.timer); P.timer = null; P.deferred = false;
+  if (P.busy || P.count >= 3 || P.asked.has(B.step) || P.needUser || !askable()) return;
+  if (rand() < 0.4) P.timer = setTimeout(() => { P.timer = null; if (B.dragging || $('#sheet').classList.contains('on')) { P.deferred = true; return; } startAsk(); }, dly(3000, 5000));
+}
+function userAction() { if (!B) return; B.P.needUser = false; if (B.P.deferred && !B.P.busy) { B.P.deferred = false; } judge(); }
+function enterStep() { judge(); }
+function startAsk() {
+  if (!B || !askable()) return; const P = B.P;
+  P.busy = true; P.count++; P.asked.add(B.step);
+  P.nego = { phase: 'ask', sajiao: false, rej: 0, swaps: 0, cand: null, text: pick(LINES.ask) };
+  partnerSay(P.nego.text, 0); renderBench();
+}
+function letTaPick() {
+  if (!askable()) return toast('这一步没什么可挑的啦');
+  const P = B.P; clearTimeout(P.timer); P.busy = true;
+  P.nego = { phase: 'think', rej: 0, swaps: 0, cand: null, text: pick(LINES.letMe), free: true };
+  partnerSay(P.nego.text, 0); renderBench();
+  setTimeout(() => showCand(), dly(1500, 2500));
+}
+function negoHTML() {
+  const n = B.P.nego; const p = B.partner;
+  if (n.phase === 'think') return `<div class="nego">${av(p)}<div class="t"><span class="typing"><span></span><span></span><span></span></span></div></div>`;
+  if (n.phase === 'ask') return `<div class="nego">${av(p)}<div class="t">${esc(n.text)}</div><div class="btns"><button id="nNo">这次我来</button><button class="pri" id="nYes">好</button></div></div>`;
+  const l = candLabel(n.cand);
+  return `<div class="nego">${av(p)}<div class="t">${esc(n.text)}</div><div class="cand"><div class="ic">${l.ic}</div>${esc(l.t)}</div><div class="btns"><button id="nBad">不喜欢</button><button class="pri" id="nOk">可以</button></div></div>`;
+}
+function negoWire() {
+  const n = B && B.P.nego; if (!n) return;
+  const y = $('#nYes'), no = $('#nNo'), ok = $('#nOk'), bad = $('#nBad');
+  if (y) y.onclick = () => { n.phase = 'think'; partnerThinking(); renderBench(); setTimeout(showCand, dly(3000, 5000)); };
+  if (no) no.onclick = () => {
+    n.phase = 'think'; partnerThinking(); renderBench();
+    setTimeout(() => {
+      if (!B) return;
+      if (!n.sajiao && rand() < .2) { n.sajiao = true; n.phase = 'ask'; n.text = pick(LINES.sajiao); partnerSay(n.text, 0); renderBench(); }
+      else endNego(n.sajiao ? LINES.yieldAll[0] : pick(LINES.agree));
+    }, dly(3000, 5000));
+  };
+  if (ok) ok.onclick = () => { const c = n.cand; applyCand(B.r, c, false); B.P.needUser = true; endNego(pick(LINES.accepted)); };
+  if (bad) bad.onclick = () => {
+    n.rej++; const rr = rand(); let act;
+    if (n.rej === 1) act = rr < .6 ? 'swap' : 'insist';
+    else if (n.rej === 2) act = rr < .3 ? 'swap' : rr < .6 ? 'insist' : 'hand';
+    else act = 'hand';
+    const alts = candidates(B.step, B.r).filter(c => c.key !== n.cand.key);
+    if (act === 'swap' && (n.swaps >= 2 || !alts.length)) act = 'insist';
+    n.phase = 'think'; partnerThinking(); renderBench();
+    setTimeout(() => {
+      if (!B) return;
+      if (act === 'hand') return endNego(LINES.handover[0]);
+      if (act === 'swap') { n.swaps++; n.cand = pick(alts); n.text = pick(LINES.swap); }
+      else n.text = pick(LINES.insist);
+      n.phase = 'cand'; partnerSay(n.text, 0); renderBench();
+    }, dly(3000, 5000));
+  };
+}
+function showCand() {
+  if (!B || !B.P.nego) return; const n = B.P.nego;
+  const cs = candidates(B.step, B.r); if (!cs.length) return endNego(pick(LINES.agree));
+  n.cand = pick(cs); n.phase = 'cand'; n.text = pick(LINES.show); partnerSay(n.text, 0); renderBench();
+}
+function endNego(line) { if (!B) return; B.P.nego = null; B.P.busy = false; partnerSay(line); renderBench(); }
+
+// ===== 成品展示 =====
+// 一起调 / 一起买：第一杯（自己调的或买的）完成后，先问这杯给谁，再问第二杯是买、是做，还是和第一杯一样
+function askFirstCup() {
+  const pn = B.partner.name;
+  openSheet(`<h3>这杯给谁？</h3><div class="sub">一起的时候，两个人的杯子可以不一样。</div><div class="row2"><button id="wTa">给 ${esc(pn)}</button><button class="pri" id="wMe">给自己</button></div>`, p => {
+    const pick = who => { B.firstFor = who; askSecond(); };
+    $('#wTa', p).onclick = () => pick('ta'); $('#wMe', p).onclick = () => pick('me');
+  });
+}
+function askSecond() {
+  const other = B.firstFor === 'ta' ? '自己' : B.partner.name, otherWho = B.firstFor === 'ta' ? 'me' : 'ta', canSame = true;
+  const firstEntry = () => ({ recipe: clone(B.first.recipe), who: B.firstFor, bought: B.first.bought });
+  openSheet(`<h3>第二杯给${esc(other)}，怎么来？</h3><button class="choice" id="sBuy"><div><div class="h">买菜单上的</div><div class="d">从菜单里再挑一杯</div></div></button><button class="choice" id="sMake"><div><div class="h">自己调</div><div class="d">去调饮台调一杯不一样的</div></div></button>${canSame ? '<button class="choice" id="sSame"><div><div class="h">两杯一样</div><div class="d">${esc(other)}也喝同样的</div></div></button>'.replace('${esc(other)}', esc(other)) : ''}`, p => {
+    if (canSame) $('#sSame', p).onclick = () => { closeSheet(); B.same = true; B.pending = null; B.secondBuy = null; toResult(); };
+    $('#sBuy', p).onclick = () => { closeSheet(); buyPicker([], `挑给${other}的那杯`, entry => { B.pending = firstEntry(); B.secondBuy = { recipe: entry.recipe, who: otherWho, bought: entry.bought }; toResult(); }); };
+    $('#sMake', p).onclick = () => { closeSheet(); B.pending = firstEntry(); B.secondBuy = null; B.secondFor = otherWho; B.r = newCup(); B.step = 0; B.noBase = false; stopPartner(); B.P = newP(); show('bench'); renderBench(); toast(`第二杯，给${other}`, 2600); };
+  });
+}
+function toResult() {
+  if (B.mode === 'together' && !B.pending && !B.same) { B.first = { recipe: clone(B.r) }; return askFirstCup(); }
+  stopPartner(); const r = clone(B.r); const a = analyze(r);
+  if (B.mode === 'together') partnerSay(LINES.done[0]);
+  let cups = null;
+  if (B.mode === 'together') {
+    const other = w => w === 'ta' ? 'me' : 'ta';
+    const base = B.first && B.first.bought ? B.first : { recipe: r, bought: null };
+    cups = B.pending ? [B.pending, B.secondBuy ? B.secondBuy : { recipe: r, who: B.secondFor }] : [{ recipe: clone(base.recipe), who: B.firstFor, bought: base.bought }, { recipe: clone(base.recipe), who: other(B.firstFor), bought: base.bought }];
+    cups = cups.map(c => ({ recipe: clone(c.recipe), who: c.who, label: c.who === 'ta' ? B.partner.name : '你', bought: c.bought || null, name: c.bought ? c.bought.name : '' })).sort((x, y) => (x.who === 'me' ? -1 : 1) - (y.who === 'me' ? -1 : 1));
+  }
+  const ctx = { kind: 'made', recipe: cups ? cups[0].recipe : r, mode: B.mode, partner: B.partner, cups };
+  const el = $('#result');
+  const drinks = cups ? `<div class="drinkwrap" style="width:340px"><div style="display:flex">${cups.map(c => `<div style="flex:1;text-align:center">${drinkSVG(c.recipe, { coaster: true })}<div class="hint" style="margin-top:-8px;color:#fff">给${esc(c.label)}</div></div>`).join('')}</div></div>` : `<div class="drinkwrap">${drinkSVG(r, { coaster: true })}</div>`;
+  const names = cups ? cups.map((c, i) => (c.bought ? `<div class="nameline c"><div class="fixed">${esc(c.name)}</div></div><div class="sum">菜单上买的 · 给${esc(c.label)}</div>` : `<div class="nameline c"><input id="${i ? 'rName2' : 'rName'}" class="nameinput" maxlength="10" placeholder="给${esc(c.label)}的那杯起个名字"></div><div class="sum">${c.recipe.pours.map(p => esc(ingName(p.id))).join(' · ')}</div>`)).join('')
+    : `<div class="nameline c"><input id="rName" class="nameinput" maxlength="10" placeholder="给这杯起个名字"><span class="chars" id="rCnt">0/10</span></div><div class="sum">${r.pours.map(p => esc(ingName(p.id))).join(' · ')}</div>`;
+  el.innerHTML = `${statusBar()}<div class="showcase"><div class="scene" style="height:400px">${sceneSVG(400, 262)}</div>
+    <div class="topbar"><div class="l"><button class="pill" id="rBackEdit">再改改</button></div><div class="title">饮品完成</div></div>
+    ${drinks}
+    ${B.mode === 'together' ? `<div class="partner" style="top:104px">${av(B.partner)}<div><div class="bubble">${esc(LINES.done[0])}</div></div></div>` : ''}</div>
+  <div class="sheetfix" style="top:388px"><div class="scroll">
+    ${names}
+    ${cups ? '' : `<div class="tags" style="justify-content:center">${a.tags.map(t => `<span class="tagc">${t}</span>`).join('')}${a.alcoholFree ? '<span class="tagc af">无酒精</span>' : ''}</div>${listHTML(r, B.partner)}`}
+  </div><div class="dest">${destHTML(ctx)}</div></div>`;
+  $('#rBackEdit').onclick = () => { show('bench'); renderBench(); };
+  const ni = $('#rName'); if (ni) ni.oninput = () => { ni.classList.remove('err'); const c = $('#rCnt'); if (c) c.textContent = ni.value.length + '/10'; };
+  const n2 = $('#rName2'); if (n2) n2.oninput = () => n2.classList.remove('err');
+  mountDest($('.dest', el), ctx);
+  show('result');
+}
+
+// ===== 外层：工具条、缩放 =====
+function fit() {
+  const ph = $('#phone'); const th = $('#toolbar').offsetHeight; $('#wrap').style.top = th + 'px'; const W = innerWidth, H = innerHeight - th;
+  const s = Math.min(1, (H - 16) / 844, (W - 8) / 390);
+  ph.style.transform = `scale(${s})`; ph.style.marginTop = (W <= 520 ? 0 : 8) + 'px';
+  $('#wrap').style.height = H + 'px';
+}
+// ===== 分享链接：配方编码在网址 # 后面，朋友点开就能看到 =====
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))));
+function shareHash(recipe, name, item) {
+  if (item && item.preset) return 'm=' + item.id;   // 菜单上的：只带 id
+  const r = recipe;
+  return 'd=' + b64e({ n: (name || '').slice(0, 10), g: r.glass, i: [r.ice ? r.ice.shape : 'none', r.ice ? r.ice.amount : 0], p: r.pours.map(p => [p.id, p.parts]), a: r.garnish.map(x => x.x != null ? [x.id, Math.round(x.x), Math.round(x.y)] : [x.id]) });
+}
+async function shareLink(recipe, name, item) {
+  const url = location.href.split('#')[0] + '#' + shareHash(recipe, name, item);
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: '调酒小站', text: '给你看我' + (item && item.preset ? '喜欢的' : '调的') + '这杯' + (name ? '「' + name + '」' : ''), url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('链接已复制，发给朋友吧'); }
+  catch (e) { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } t.remove(); if (ok) toast('链接已复制，发给朋友吧'); else prompt('复制这个链接发给朋友：', url); }
+}
+function specFromHash() {
+  const m = location.hash.slice(1).match(/^(d|m)=([A-Za-z0-9_-]+)$/); if (!m) return null;
+  try {
+    if (m[1] === 'm') { const it = MENU.find(x => x.id === m[2]); return it ? { item: it } : null; }
+    const o = b64d(m[2]);
+    const r = { glass: o.g, ice: { shape: o.i[0], amount: Math.max(0, Math.min(3, +o.i[1] || 0)) }, pours: o.p.map(([id, parts]) => ({ id, parts: Math.max(1, Math.min(12, Math.round(+parts) || 1)) })), garnish: o.a.slice(0, 3).map(a => a.length > 1 ? { id: a[0], x: +a[1], y: +a[2] } : { id: a[0] }) };
+    return validRecipe(r) ? { name: String(o.n || '').slice(0, 10), recipe: r } : null;
+  } catch (e) { return null; }
+}
+function openShared() {
+  const sp = specFromHash(); if (!sp) return false;
+  const preset = !!sp.item, name = preset ? sp.item.name : (sp.name || '一杯饮品'), recipe = preset ? sp.item.recipe : sp.recipe;
+  const a = analyze(recipe), canMake = !preset && recipe.pours.every(p => BASE_ORDER.includes(p.id) || MIXER_ORDER.includes(p.id));
+  const el = $('#shared');
+  el.innerHTML = `${statusBar()}<div class="showcase"><div class="scene" style="height:400px">${sceneSVG(400, 262)}</div>
+    <div class="topbar"><div class="l"></div><div class="title">朋友请你喝一杯</div></div>
+    <div class="drinkwrap">${drinkSVG(recipe, { coaster: true })}</div></div>
+  <div class="sheetfix" style="top:388px"><div class="scroll">
+    <div class="nameline"><div class="fixed">${esc(name)}</div></div>
+    <div class="tags">${preset && sp.item.hot ? '<span class="tagc hot2">热饮</span>' : ''}${a.tags.map(t => `<span class="tagc">${t}</span>`).join('')}${a.alcoholFree ? '<span class="tagc af">无酒精</span>' : ''}</div>
+    ${preset ? `<div class="blurb">${esc(sp.item.blurb)}</div>` : ''}
+    ${listHTML(recipe)}
+  </div><div class="dest">${canMake ? '<button class="mainbtn" id="sMake">照着调一杯</button>' : ''}<button class="${canMake ? 'ghostbtn' : 'mainbtn'}" id="sSave">保存成图片</button><button class="ghostbtn" id="sHome">去店里逛逛，自己也调一杯</button></div></div>`;
+  const leave = () => { history.replaceState(null, '', location.pathname + location.search); };
+  $('#sHome').onclick = () => { leave(); renderHome(); show('home'); };
+  $('#sSave').onclick = () => savePNG(recipe, name);
+  const mk = $('#sMake'); if (mk) mk.onclick = () => { leave(); startBench('solo'); B.r = clone(recipe); B.noBase = totals(B.r).base === 0; B.step = 4; renderBench(); };
+  show('shared'); return true;
+}
+// 保存成图片：把这杯画成一张竖版卡片（杯子 + 名字 + 配方 + 日期），手机上会走系统分享
+async function savePNG(recipe, name) {
+  try {
+    let svg = drinkSVG(recipe, { coaster: true });
+    const urls = [...new Set([...svg.matchAll(/href="([^"]+)"/g)].map(m => m[1]))], data = {};
+    await Promise.all(urls.map(async u => { const b = await (await fetch(u)).blob(); data[u] = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }));
+    svg = svg.replace(/href="([^"]+)"/g, (m, u) => 'href="' + data[u] + '"');
+    const vb = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number), W = 1080, H = 1440, dh = 760, dw = dh * vb[2] / vb[3];
+    svg = svg.replace('<svg ', '<svg width="' + dw + '" height="' + dh.toFixed(0) + '" ');
+    const img = new Image(); await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    const bg = new Image(); await new Promise(ok => { bg.onload = ok; bg.onerror = ok; bg.src = 'a/bg_' + (D.night ? 'night' : 'day') + '.webp'; });
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    g.fillStyle = '#f6eddd'; g.fillRect(0, 0, W, H);
+    if (bg.width) { const k = Math.max(W / bg.width, 900 / bg.height); g.save(); g.beginPath(); g.rect(0, 0, W, 900); g.clip(); g.drawImage(bg, (W - bg.width * k) / 2, 0, bg.width * k, bg.height * k); g.restore(); }
+    g.fillStyle = 'rgba(255,250,240,.94)'; g.beginPath(); g.roundRect(60, 910, W - 120, H - 970, 40); g.fill();
+    g.drawImage(img, (W - dw) / 2, 890 - dh, dw, dh);
+    g.textAlign = 'center'; g.fillStyle = '#5a4636'; g.font = '600 66px "PingFang SC","Microsoft YaHei",serif'; g.fillText(name || '一杯饮品', W / 2, 1020);
+    g.fillStyle = '#8a7561'; g.font = '34px "PingFang SC","Microsoft YaHei",sans-serif';
+    const lines = recipeLines(recipe).map(l => l.t).filter(t => !/^(分层|混合)$/.test(t)).slice(0, 6); lines.forEach((t, i) => g.fillText(t, W / 2, 1100 + i * 44));
+    const d = new Date(); g.fillStyle = '#b39f8a'; g.font = '30px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText(d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + '  ·  调酒小站', W / 2, H - 80);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], (name || '饮品') + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ files: [file], title: name || '一杯饮品' }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast('图片已保存');
+  } catch (e) { console.error(e); toast('保存失败了；请用网址打开页面再试（直接打开文件不行）', 3200); }
+}
+function toolbar() {
+  const t = $('#toolbar');
+  t.innerHTML = `<span class="lbl">测试用</span><button class="tb ${D.night ? '' : 'on'}" id="tDay">白天</button><button class="tb ${D.night ? 'on' : ''}" id="tNight">17:00 后</button><button class="tb ${D.fast ? 'on' : ''}" id="tFast">梦角反应加速</button><button class="tb" id="tNext">过一天（补货）</button><button class="tb" id="tClear">清空数据</button>`;
+  const setNight = v => { if (D.night === v) return; D.night = v; save(); toolbar(); fit(); rerender(); if (v && SCREEN === 'bench') toast('酒类开始供应啦'); };
+  $('#tDay').onclick = () => setNight(false); $('#tNight').onclick = () => setNight(true);
+  $('#tFast').onclick = () => { D.fast = !D.fast; save(); toolbar(); };
+  $('#tNext').onclick = () => { D.day++; for (const k in D.removed) if (D.day - D.removed[k] >= 30) { const i = D.shelf.findIndex(x => x.id === k); if (i >= 0) { D.shelf.splice(i, 1); delete D.removed[k]; } } save(); toast('过了一天，凌晨 5 点补货了'); rerender(); };
+  $('#tClear').onclick = () => { D = fresh(); save(); toolbar(); B = null; renderHome(); show('home'); toast('数据已清空'); };
+}
+function rerender() {
+  document.getElementById('phone').classList.toggle('night', D.night);
+  if (SCREEN === 'home') renderHome();
+  else if (SCREEN === 'shelf') renderShelf();
+  else if (SCREEN === 'removed') renderRemoved();
+  else if (SCREEN === 'detail' && DET) openDetail(DET.id, DET.from);
+  else if (SCREEN === 'bench') renderBench();
+  else if (SCREEN === 'result') { const s = $('#result .status span'); if (s) s.textContent = statusTime(); }
+}
+$('#toolbar').style.display = 'none'; renderHome(); show('home'); fit(); openShared(); addEventListener('hashchange', () => { if (!openShared() && SCREEN === 'shared') { renderHome(); show('home'); } }); addEventListener('resize', fit);
+
+</script></body></html>
